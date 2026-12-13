@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.6.0 — 2026-12-13
+
+### Polychrome Stake
+
+- Added optional support for [Polychrome Stake](https://github.com/survovoaneend/Polychrome-Stake). With the mod active, choose one of three Polychrome presets or enable the integration in custom rules.
+- Draw a face-down card at the start of each Act. A Joker gives one upgrade, while a 2, 3 or 4 gives that many. The draw survives a reload. Earlier choices carry over until you accept an Intermission.
+- Choose from standard Stake effects, Polychrome chips and compatible modded Stakes. The game caps the draw at the number of legal upgrades left and skips it when no choices remain.
+- Open the Stake panel to inspect active effects, unlocks and rewards. Earn one extra Star per 200 points on a win, up to five. Eligible Easy, Standard and Hard presets award one, two or three Dark Stars per completed Act.
+- Track unlocks earned during a series separately from the base game and Polychrome Stake records. Items that temporarily lower or replace the Stake preserve the choices made for the Act.
+
+### Shop and series
+
+- Store consumables from packs whenever you have room. You can now keep Double Applause at zero Stars and use it later. A full inventory lets you discard an item without leaving the pack.
+- Reworked the next-run panel and Run Info. Check your deck, Stake, winning Ante and starting resources. Tooltips show where modifiers come from and mark estimates when the exact starting value is unavailable.
+- Reduced pauses when returning to the Shop, buying items and using consumables. Showing an ordinary Showman reaction after an item result no longer triggers a second save.
+- Fixed combinations of Bets, deck changes and item effects that could leave Casting without a valid choice. Existing affected series can recover without spending Stars.
+- Show a change in series conditions once on the result screen. The record details retain the reason and the number of wins earned before the change.
+- Improved panel contrast, button states, controller focus and navigation through all five preset pages. Removed redundant navigation tooltips and improved text fitting across languages.
+
+### Artwork and dialogue
+
+- Moved all 100 built-in items to five fixed sprite atlases at both texture scales. The 15 Bets use blue, red and purple difficulty cues. The dagger and hand keep their own backgrounds.
+- Added Showman stories about Violet, the casino hotel, Jimbo, Green Joker, Square Joker and the Mimes, plus new reactions to Polychrome choices.
+
+### Saves and compatibility
+
+- Existing 1.5.2 series keep their rules, inventory and progress. Updating the mod alone requires no confirmation. Older saves that need conversion still offer a review and a backup before writing.
+- Save schema **8** and API contract **1**, revision **1.3.1**, are unchanged.
+- Regular series work without Polychrome Stake. Continuing a Polychrome series requires the integration to be available.
+
+### Separate Toolkit
+
+- Added **Bets Atlas**, an offline editor with a layered Paint.NET template. Swap illustrations, save a CSV layout and export 1× and 2× PNGs while retaining each Bet’s slot and difficulty.
+- Updated the modding guides, LuaLS metadata and provider checks for resource forecasts, action previews and Polychrome integration.
+- Improved Lore Workshop recovery after interrupted saves and aligned story import checks with the game’s resource rules.
+
+
 ## 1.5.2 — 2026-11-09
 
 ### Interface and sound
