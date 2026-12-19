@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.6.1 — 2026-12-19
+
+### Bets and rewards
+
+- Added 15 Bets. Keep your first two Jokers, win a Boss Blind on your last hand or finish the run with no more than $3 before payout.
+- The victory screen now lists missed Bet bonuses alongside earned rewards. Hover a missed Bet to see what happened, how close you came and which bonus you missed. Older saves show when evidence is unavailable.
+- Double Ticket pays 2 extra Stars for meeting two conditional Bets in a winning run.
+
+### The shop
+
+- Expanded the catalog from 100 to 150 items with 15 Bets, 12 Props, 9 Tricks, 10 Vouchers and 4 packs.
+- Open Jury Envelopes to pick a Bet, take a Prop and a Consumable from Dressing Room, find a deck change in Tour Case or choose a Bet and its matching Prop in Benefit Night.
+- Front Row costs 4 Stars and earns $2 each time you beat a Blind in one hand. Variety Show replaces the first regular item you buy in each Showstreak shop with a different item at half price, rounded down.
+- Ticket Check locks in the contents of the pack you inspect. Pawn Shop previews the sale and net return. Understudy shows which Prop it will repeat, including any drawback.
+
+### The Showman and the interface
+
+- Added 144 lines across 15 languages and six new expressions. The Showman can raise a monocle at a hard Bet, react to both results on your receipt or take a final bow as a skull.
+- Updated Bet artwork, tooltip placement and highlighting. Secondary notes now appear in parentheses, including the full reward and Star icon.
+- Existing series keep their saved catalog and effects. Start a new series for the full lineup. Updating alone requires no extra confirmation.
+
+
 ## 1.6.0 — 2026-12-13
 
 ### Polychrome Stake
