@@ -1,30 +1,24 @@
 # Building a Showstreak integration
 
-Use this guide with [API.md](API.md), the [1.3.0 API details](API_130.md) and [release compatibility notes](RELEASE_130.md). The downloadable PDF remains a historical API 1.1.0 baseline; this Markdown guide includes the current 1.3.0 behavior.
+**Showstreak 1.6.1** · API 1, revision 1.3.1 · [Toolkit](TOOLKIT.md) · [Sample mod](examples/integration/README.md) · [API reference](API.md) · [Русский](MODDING_GUIDE_RU.md)
 
-**English modding guide · Showstreak 1.3.0 · API contract 1, revision 1.1.0**  
-TraditionalDimension
+For your first test, try `ShowstreakPropRecipe` from the [eleven small examples](TOOLKIT.md#examples). Spare Hand adds a hand to each round of the next run. The combined `ShowstreakExample` also shows how to register a deck, a boss Bet and a weighted pack.
 
-For downloads, the standalone comic editor and its project workflow, start with
-[Toolkit and Lore Workshop](TOOLKIT.md). Normal player Lore is still In development.
+## Working with 1.6.1
 
-### What changed for integration authors in 1.3.0
+- The catalog has 150 built-in items, including 30 Bets. Use IDs to identify items and preserve the original offer index for purchases. Sorting by difficulty can change the position on screen.
+- Give an external Bet a `bet_tier` and either `art` or an `atlas` with `pos`. Use [Bets Atlas](TOOLKIT.md#bets-atlas) to swap built-in illustrations.
+- Preview `take` and `use` separately. A consumable can fit in inventory even when its effect is unavailable. The [action examples](API_160.md#reading-the-next-run) also cover Polychrome Stake.
+- Use `get_definition_schema` and `validate_definition` before registration. See [saved versions and declarations](API_133.md) and [registration diagnostics](API_131.md).
 
-- Query `get_api_info().capabilities`, because the API revision remains 1.1.0.
-  `pack_pools=2` adds supported voucher/mixed packs; `action_policy_sources=1`
-  exposes declarations for restrictions relevant to Bets and assigned bosses.
-- Give an external Bet its authored `bet_tier`, or let it appear under Other.
-  Explicitly opt a safe consumable into Reprise with `copy_safe=true`; declare
-  item-generating effects with `generates_items=true` to exclude them.
-- Declare `starting_joker_count` on a starting category when its maximum is
-  known. Missing metadata is unknown and can block a promised starting Joker.
-- Save schema 7 is separate from API revision 1.1.0 and story schema 2. Required
-  save migration and optional catalog updates are separate player decisions.
-  Neither authorizes a provider to rewrite the saved campaign directly.
+## Sections
 
-If an integration requires these additions, declare `Showstreak (>=1.3.0)`
-and check the relevant capability. The complete teaching example below uses
-the older, still-supported baseline with a minimum dependency of 1.1.0.
+[1. Choose the right extension](#1-choose-the-right-extension) · [2. Install the local example](#2-install-the-local-example) · [3. Create your own manifest and hook](#3-create-your-own-manifest-and-hook)  
+[4. Read errors and protect stable identifiers](#4-read-errors-and-protect-stable-identifiers) · [5. Build a prop and its description](#5-build-a-prop-and-its-description) · [6. Vouchers, contracts, tricks and packs](#6-vouchers-contracts-tricks-and-packs)  
+[7. Describe a real native deck](#7-describe-a-real-native-deck) · [8. Register conditions and Casting peeks](#8-register-conditions-and-casting-peeks) · [9. Define a custom run effect](#9-define-a-custom-run-effect)  
+[10. Keep previews and saves honest](#10-keep-previews-and-saves-honest) · [11. Add restrictions without an allow override](#11-add-restrictions-without-an-allow-override) · [12. Offer a new starting category](#12-offer-a-new-starting-category)  
+[13. Preserve the player's starting choice](#13-preserve-the-players-starting-choice) · [14. Give the Showman truthful, varied dialogue](#14-give-the-showman-truthful-varied-dialogue) · [15. Understand frozen content and Intermission](#15-understand-frozen-content-and-intermission)  
+[16. Localize for players, not the implementation](#16-localize-for-players-not-the-implementation) · [17. Test the provider and the game](#17-test-the-provider-and-the-game) · [18. Package and maintain your integration](#18-package-and-maintain-your-integration)  
 
 ## 1. Choose the right extension
 
@@ -64,15 +58,9 @@ The example is supplied for learning and local testing under the kit's existing
 terms. Your independently written integration should be a separate dependency
 mod. Chapter 18 explains the distribution boundary.
 
-<!-- page-break -->
-
 ## 2. Install the local example
 
-Keep Showstreak 1.3.0 installed normally. The repository deliberately stores
-the example as inert `.example` files. Create a separate `Mods/ShowstreakExample`
-folder, copy [the manifest](examples/integration/ShowstreakExample.json.example)
-and [the Lua source](examples/integration/main.lua.example) there, and remove
-only their final `.example` suffixes. The result must be:
+Install Showstreak 1.6.1 in a separate test setup. Copy the [ShowstreakExample](examples/integration/README.md) folder from the extracted [Toolkit](TOOLKIT.md) into `Mods` alongside Showstreak. If you download the two sample files individually from GitHub, remove the .example suffix from each filename.
 
 ```text
 Mods/
@@ -89,8 +77,8 @@ entire Toolkit to Mods: its guides are not a second runtime installation.
 Restart the game so SMODS discovers the new manifest and declarations.
 
 The manifest has ID `ShowstreakExample`, prefix `ssex`, priority `0`, and a
-dependency on `Showstreak (>=1.1.0)`. The dependency prevents this example from
-pretending it can run against an older API revision. The early priority exercises
+dependency on `Showstreak (>=1.4.0)`. This sample uses the current facade and
+pack receipts. Check the required capabilities. The early priority exercises
 the initialization hook rather than depending on manual load-order adjustments.
 
 On a fresh test series, look for the example content in the catalog and setup.
@@ -105,8 +93,6 @@ That behavior is intentional and useful when testing deny union. Remove the
 example folder after local evaluation if you do not want its content in future
 series. Existing test series that require it will correctly report a missing
 provider; start a new ordinary series instead of editing the saved catalog.
-
-<!-- page-break -->
 
 ## 3. Create your own manifest and hook
 
@@ -123,7 +109,7 @@ without renaming those identifiers.
   "main_file": "main.lua",
   "version": "1.0.0",
   "priority": 0,
-  "dependencies": ["Showstreak (>=1.1.0)"]
+  "dependencies": ["Showstreak (>=1.6.1)"]
 }
 ```
 
@@ -152,8 +138,6 @@ Use the facade's dot calls. It supplies your provider without changing the SMODS
 current mod globally. The SDK uses this same pattern and is checked in both load
 orders. A thrown initialization error stops loading with its provider diagnostic;
 fix the faulty definition and restart rather than retrying a half-finished hook.
-
-<!-- page-break -->
 
 ## 4. Read errors and protect stable identifiers
 
@@ -194,8 +178,6 @@ Useful early checks are `get_api_info().registration_open`, capability membershi
 and whether the native center or atlas exists before your registration refers
 to it. These checks make a loading error actionable without making players read
 internal field names in normal item descriptions.
-
-<!-- page-break -->
 
 ## 5. Build a prop and its description
 
@@ -242,8 +224,6 @@ balance designer.
 Use the Run Info preview to verify the effect before starting. Then test the
 actual next run, save/reload it, and confirm the prop does not grant again.
 
-<!-- page-break -->
-
 ## 6. Vouchers, contracts, tricks and packs
 
 Choose a kind for the player's interaction and lifetime, not for its card art.
@@ -277,12 +257,12 @@ eligible props and tricks. The `tricks` pool restricts it to tricks. Counts are
 1–5; selection count cannot exceed the offered count. The API does not expose
 arbitrary pack generation callbacks or new shop categories.
 
-In 1.3.0, use `pack_version=2` and `capabilities.pack_pools >= 2` for `vouchers`
+Use `pack_version=2` and `capabilities.pack_pools >= 2` for `vouchers`
 or `mixed`. Version 2 permits one or two selections (vouchers: exactly one),
 normalizes the expansion cap to six, and lets Prop Master add an offered option
 without adding a selection. Mixed pools guarantee a paid option or compatible
 paid pair, not only free Bets. Open choices persist across reloads. The
-[API appendix](API_130.md#pack-pools-capability-2) contains a registration example.
+[API appendix](PACKS_AND_POLICIES.md#pack-pools-capability-2) contains a registration example.
 
 Weights are integers 1–100. A namespaced family groups related variants before
 member weighting, so adding many sibling tickets need not flood the entire
@@ -292,8 +272,6 @@ frequency; they do not change ownership, lifetime or prerequisite semantics.
 See the exact fixed trick values and allowed extra fields in API.md. A custom
 callback cannot be smuggled into a data-only trick definition; use a registered
 run effect when the intended operation belongs at run start.
-
-<!-- page-break -->
 
 ## 7. Describe a real native deck
 
@@ -331,8 +309,6 @@ factory and custom starts, several stakes, and a named deck trick. The adapter
 improves preview and bounds checking; it cannot verify all hooks in a complex
 foreign deck. Increase its adapter version if the saved baseline contract
 becomes incompatible, and keep the required provider installed for old series.
-
-<!-- page-break -->
 
 ## 8. Register conditions and Casting peeks
 
@@ -373,8 +349,6 @@ three of seven. The SDK's Sixth Spotlight demonstrates this exact position.
 Like other vouchers, it is removed by an accepted Intermission. Do not keep a
 parallel permanent flag that secretly leaves its position visible afterward.
 Test purchase, the next Casting offer, save/resume, and an accepted Intermission.
-
-<!-- page-break -->
 
 ## 9. Define a custom run effect
 
@@ -421,8 +395,6 @@ create arbitrary instantaneous trick operations, new shop pools or unrestricted
 save migration. For broader native behavior, your own mod owns its own SMODS
 hooks and must keep them compatible with this defined start/resume contract.
 
-<!-- page-break -->
-
 ## 10. Keep previews and saves honest
 
 The custom effect context supplies `series_id`, `run_id`, `seed`, `locale`, a
@@ -457,8 +429,6 @@ If your own external operation needs idempotency, honor the stable token too.
 Installed Lua mods are trusted code. Copied context is an interface boundary,
 not a sandbox preventing global access. Your provider remains responsible for
 native invariants and for not performing unrelated side effects in a preview.
-
-<!-- page-break -->
 
 ## 11. Add restrictions without an allow override
 
@@ -499,8 +469,6 @@ native testing. A registered badge cannot prove every foreign hook is covered.
 Keep source version/provider stable for a saved series; an incompatible version
 or missing required source should report an error, not silently loosen its rules.
 
-<!-- page-break -->
-
 ## 12. Offer a new starting category
 
 Use `register_start_addon` for content chosen before a run: a category such as
@@ -518,12 +486,15 @@ optional `resume`. Add a required integer contract `version`, localized category
 `name` and `description`. Addon localization uses strings or language-to-string
 maps, not the native `{name,text}` card format.
 
-For a current 1.3.0 category, add `starting_joker_count` as a conservative maximum
+For a new category, add `starting_joker_count` as a conservative maximum
 integer from 0 to 999. Zero explicitly declares no starting Jokers; omission
 means unknown. Blue Skittles/Red Brain need that capacity guarantee for a selected
-category. The baseline teaching example leaves this field absent, so choose None
-when testing those combinations, or author a versioned 1.3.0 category declaring
-zero for its money-only grant. A new declaration does not modify old frozen series.
+category. The current teaching example uses category version 2 and explicitly
+declares zero for its money-only grant. Earlier sample version 1 omitted the
+field; while using that original version, its old series need None for those
+combinations. Those series require their original category contract; the current
+version-2 sample does not silently upgrade them. Use a new test series. A new
+declaration does not modify old frozen series or permit reusing a changed version.
 
 `catalog(context)` returns at most 512 dense records with `key`, optional `data`,
 optional native `center`. Keys must be unique and cannot be `none`. Put only
@@ -539,8 +510,6 @@ Addon context uses `campaign_id`, `run_id`, `deck`, `stake`, `seed`, copied `rul
 and `language`. These names differ from effect context's `series_id` and `locale`.
 Use the documented context for that callback rather than sharing an untested
 generic helper that assumes all contexts have identical fields.
-
-<!-- page-break -->
 
 ## 13. Preserve the player's starting choice
 
@@ -577,9 +546,9 @@ Test a pending checkpoint, a completed save after spending resources, and repeat
 resume of the same restored game. The SDK checks the opening dollars remain
 unchanged after resume.
 
-<!-- page-break -->
-
 ## 14. Give the Showman truthful, varied dialogue
+
+Showstreak 1.6.1 adds six expressions. Try `skull` after a defeat or `monocle` for a closer look. The other four are `eye_roll`, `dizzy`, `speechless` and `side_smirk`. The one-sided smile has its own [portrait frame](ASSET_LAYOUT.md#showman-atlas). The original `smirking` stays on frame 29. Check the `showman_reaction` schema before using these names on older hosts.
 
 A Showman reaction is data attached to a confirmed public event. The sample
 `showstreakexample_spare_hand_bought` matches `event='buy'`, the exact item ID
@@ -615,8 +584,6 @@ For your own completed action, register `MyStageMod:encore` and emit that same
 event afterward. Emission requests speech; player settings, context and repetition
 controls may keep it silent. Never use a visible line as proof gameplay succeeded.
 
-<!-- page-break -->
-
 ## 15. Understand frozen content and Intermission
 
 A series is a saved agreement about its rules and catalog. Registration affects
@@ -624,11 +591,10 @@ new series. Once a series exists, its own item/condition definitions, order,
 baselines and relevant extension metadata stay frozen. Its saved data contains
 no executable provider callbacks.
 
-In 1.3.0, a required update to save schema 7 has a preview and verified backup.
-It is separate from **Rules → Add new content**, which can add compatible
-missing IDs between runs. Existing definitions, rules and frozen offers remain
-intact apart from explicitly previewed compatibility changes. New catalog entries
-can change future random offers. Providers must not bypass either player decision.
+A required save migration shows the proposed changes and verifies a backup.
+Between runs, **Shop → Run Info → Series Rules → Add new content** proposes compatible missing entries for an existing series. Review the offer and any changes to Dark Star eligibility before
+confirming. Current purchases and shop offers remain in place. New items
+can appear in future shops. Providers must respect the player's decision.
 
 | Change | Effect on an existing series |
 | --- | --- |
@@ -659,8 +625,6 @@ The setup screen determines Dark Star eligibility. Foreign gameplay catalog
 content or enabled start addons do not earn built-in Dark Stars. Cosmetic
 Showman lines and ban sources alone do not automatically remove that eligibility.
 Never promise a reward independently of the host's actual rule check.
-
-<!-- page-break -->
 
 ## 16. Localize for players, not the implementation
 
@@ -698,14 +662,18 @@ code, and a readable tooltip cannot make an incompatible custom callback safe.
 Translate player-facing failure explanations in your mod without hiding the
 provider/field details available to modder diagnostics.
 
-<!-- page-break -->
-
-## 17. Verify behavior at the right level
+## 17. Test the provider and the game
 
 The kit's automated verification loads production Showstreak modules using the
 game's LuaJIT runtime. It checks the SDK in both load orders and executes marked
 complete tutorial registrations. Native SMODS/game objects are represented by
 a small harness; that verifies API behavior, not visual engine acceptance.
+
+The [bundled verifier](TOOLKIT.md#checks) checks the current sample
+in both load orders with console logs off/on, complete EN/RU registrations,
+strict rejection and effect preview/apply/resume behavior. It loads trusted
+sources into an isolated Lua state; it does not start Balatro or write player
+saves. It does not replace real UI, controller, sound and long-series testing.
 
 For the supplied sample, the expected landmarks are:
 
@@ -719,6 +687,8 @@ For the supplied sample, the expected landmarks are:
 | Sixth Spotlight | Exact Casting position 6 visible |
 | Lucky Tip | Seeded preview equals actual opening cash |
 | Opening Ticket | Five offers, chosen grant once |
+| Patron/Variety Cases | Version-2 voucher/mixed receipts; current capacity checks |
+| Copy metadata / policy | Explicit safe-copy flags, easy Bet, zero starting Jokers; policy reports no extra restriction |
 | Cash Only source | Credit Card denied even if another source allows |
 | Showman reaction | Correct purchase event and playful expression |
 
@@ -736,8 +706,6 @@ Do not modify a live player's save to force offers just for a screenshot.
 Maintain separate contract tests for pure logic and native acceptance for game
 hooks. Passing either alone is not a promise of compatibility with every mod,
 platform, font, audio setting or large-number library.
-
-<!-- page-break -->
 
 ## 18. Package and maintain your integration
 
@@ -773,3 +741,14 @@ mods. Keep your own tests aligned with the version of Showstreak you declare.
 A useful final release check is simple: a player can read the item, understand
 when it acts, choose it, start the run, save, return and receive exactly the
 promised behavior. The API work exists to make that ordinary play reliable.
+
+
+### Check your shop interface
+
+The [action preview guide](API_132.md) covers native stake keys, resource bundles,
+action previews and diagnostic reports. Filter the catalog by provider and search
+for your item by its localized name or ID. For a Bet, keep the index of the
+original offer when grouping and paging. The visible page number can differ
+from the index required by `preview_item_action`. Test an empty column, multiple
+Bets in one tier and a contract without a tier. Check the saved series again
+after buying a Bet.

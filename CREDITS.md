@@ -1,53 +1,39 @@
-# Showstreak credits and resource sources
+# Showstreak credits
+
+[Showstreak 1.6.1](README.md) · [Artwork and sound layout](docs/ASSET_LAYOUT.md) · [Toolkit](docs/TOOLKIT.md) · [Русский](#по-русски)
 
 ## Project
 
-**TraditionalDimension** — Showstreak author, game-mode direction, writing, art direction, supplied artwork and subsequent sprite edits. Development, documentation, testing and some visual production were assisted by Codex.
+[TraditionalDimension](https://traditionaldimension.github.io/) created Showstreak, designed the mode, wrote the dialogue, directed the art and supplied and edited the sprites. Codex assisted with development, documentation, testing and parts of the visual production.
 
-[Author website](https://traditionaldimension.github.io/) · [GitHub Issues](https://github.com/TraditionalDimension/Showstreak/issues)
-
-This reference reflects the 1.3.0 release. Asset paths below refer to the installed player distribution or the separate Toolkit.
+Thank you to [ARK-MAXIM](https://github.com/ARK-MAXIM) for reporting the interaction with [The Needle](https://github.com/TraditionalDimension/Showstreak/issues/1), the [reward preview](https://github.com/TraditionalDimension/Showstreak/issues/2) and [using held items inside packs](https://github.com/TraditionalDimension/Showstreak/issues/3).
 
 ## Artwork and audio
 
-- `star.png`, `dark-star.png`, `sign.png`, `lamp-state-0/1/2.png` and `icon.png` include artwork supplied by TraditionalDimension at the mod's texture scales.
-- The initial Showman artwork was developed from a reference supplied by the author, with image-generation assistance and later author edits. After an earlier expansion with code-based pixel edits, TraditionalDimension redrew and arranged the current **32 populated drawings** in `emotions.png`. The original eight frames are preserved. Runtime mappings were updated without modifying those author-supplied PNGs.
-- Showman is based on Balatro's existing character imagery. Balatro and its installed artwork and sounds are credited to their original creators; this document does not claim those game resources as original Showstreak work.
-- Cards reference artwork through installed Balatro/Steamodded center keys. Original game card atlases are not bundled with Showstreak.
-- `purchase.wav` and `ready.wav` are short synthesized feedback cues created for Showstreak. They remain registered; current purchase and item reactions use native game sound keys.
-- Showman's voice uses the installed game's `voice1.ogg`, `voice2.ogg`, `voice4.ogg`, `voice5.ogg`, `voice7.ogg`, `voice9.ogg` and `voice10.ogg`. The mod prepares its variants in memory during sound registration. Neither original nor processed Balatro voice files are included in the player archive. The native voice is the fallback if preparation fails.
-- Legacy `host.png`, `showman-aura.png`, `host_face.fs` and `marquee.fs` remain in the asset tree but are not used by the current portrait/sign renderer.
-
-The [artwork and sound layout](docs/ASSET_LAYOUT.md) describes the current atlas and runtime use. Historical generation notes do not describe every later author edit.
+- **The Showman.** The portrait draws on Balatro imagery. The first design used an author-supplied reference and image generation, followed by hand edits and additional pixel work. TraditionalDimension redrew and arranged the first 32 frames. Version 1.6.1 uses 47 drawings and builds six more expressions in memory.
+- **Cards and interface.** TraditionalDimension supplied the Stars, sign, lamps, icon and layered Paint.NET template for Bets Atlas. The item sheets include adaptations of Balatro artwork, including Joker figures. Other items reference cards in the installed game. Credit for Balatro and its original art and sounds belongs to its creators.
+- **Sound.** Showstreak’s `purchase.wav` and `ready.wav` are synthesized cues. The shop also uses Balatro sound effects. The Showman’s voice is prepared in memory using seven voice clips from the installed game. The ZIP contains no Balatro voice recordings.
 
 ## Runtime and language support
 
-Showstreak uses **Balatro**, **Lovely** and **Steamodded**. They are separately installed dependencies and are not included in the player archive. Their projects retain their respective authorship and conditions.
-
-The UI and Showman dialogue include 15 locales. Translation coverage and formatting checks are separate from native-speaker editorial review; no external translator or reviewer is credited without an established contribution.
-
-The separate Lore Workshop runs through **LÖVE 11.5**. See the [Toolkit overview](docs/TOOLKIT.md) for its documentation and dependencies.
+Balatro, Lovely and Steamodded are separate installations. Optional integrations such as [Polychrome Stake](https://github.com/survovoaneend/Polychrome-Stake) remain the work of their respective authors. Showstreak supports 15 languages. Coverage and layout checks do not establish native-speaker review of every line.
 
 ## Comic typography
 
-Comic rendering uses unmodified **DejaVu Sans**. Lore Workshop also uses **DejaVu Sans Bold** for its interface. Copyright and permission notices are distributed with the font: in the player mod, see `assets/lore/LICENSE-DejaVu.txt`; keep the corresponding notices with the Toolkit's fonts as well. The font is distributed under its own license.
+The player package includes DejaVu Sans and its notice in `assets/lore/LICENSE-DejaVu.txt`. The separate Lore Workshop uses LÖVE 11.5, DejaVu Sans and DejaVu Sans Bold. The Toolkit includes the font notice and the MIT notice for rxi’s `json.lua` under `LoreEditor/licenses/`.
 
 ## Conditions of use
 
-See [LICENSE](LICENSE) for the author's conditions governing Showstreak code and author-owned resources. It permits use in the game and does not grant general permission to republish or include Showstreak files in another distribution. Authors may write their own separate integrations using the public API without redistributing Showstreak itself.
-
-The [Balatro Mod Manager permission](BMM_PERMISSION.md) is a limited exception for unmodified official releases. Attribution does not replace a permission grant for third-party materials.
+See the [author’s terms](LICENSE) and the [limited Balatro Mod Manager permission](BMM_PERMISSION.md). You can distribute your own independently written integrations with Showstreak as a dependency. Keep Showstreak’s files separate. Third-party works retain their own terms.
 
 ## По-русски
 
-**TraditionalDimension** — автор Showstreak: концепция режима, тексты, художественное направление, предоставленные рисунки и дальнейшая правка спрайтов. Codex помогал с реализацией, документами, тестированием и частью подготовки графики.
+[TraditionalDimension](https://traditionaldimension.github.io/) придумал режим, написал реплики, руководил оформлением, предоставил рисунки и доработал спрайты. Codex помогал с реализацией, документацией, тестами и частью графики.
 
-Исходный Шоумен создан по предоставленному автором референсу с помощью генерации изображений и последующей авторской доработки. После расширения правками пикселей в коде TraditionalDimension перерисовал и расположил текущие **32 рисунка**. Привязки обновлены без изменения предоставленных автором PNG; исходные восемь кадров сохранены.
+Спасибо [ARK-MAXIM](https://github.com/ARK-MAXIM) за сообщения о [боссе «Игла»](https://github.com/TraditionalDimension/Showstreak/issues/1), [показе награды](https://github.com/TraditionalDimension/Showstreak/issues/2) и [применении предметов внутри паков](https://github.com/TraditionalDimension/Showstreak/issues/3).
 
-Образ опирается на персонажа Balatro; игровые рисунки и звуки не объявляются оригинальными ресурсами Showstreak. Карточки обращаются к установленным игровым атласам по ключам; сами атласы Balatro в мод не входят. Звуки покупки и подготовки синтезированы для Showstreak.
+Для первого портрета Шоумена использовали референс автора и генерацию изображений. Затем TraditionalDimension доработал портрет, перерисовал и разместил первые 32 кадра. В версии 1.6.1 игра использует 47 рисунков и собирает ещё шесть выражений лица в памяти. Автор также предоставил звёзды, вывеску, лампочки, значок и многослойный шаблон для пари.
 
-Голос Шоумена использует `voice1.ogg`, `voice2.ogg`, `voice4.ogg`, `voice5.ogg`, `voice7.ogg`, `voice9.ogg` и `voice10.ogg` из установленной Balatro. Обработка выполняется в памяти при регистрации звуков; исходные и обработанные голосовые файлы в архив для игроков не входят. При ошибке подготовки используется штатный голос.
+В атласах есть адаптированные рисунки из Balatro, включая фигуры Джокеров. Голос Шоумена обрабатывается в памяти из записей установленной игры. Авторство исходной графики и звуков Balatro принадлежит их создателям. Звуки `purchase.wav` и `ready.wav` синтезированы для Showstreak.
 
-Для комиксов используется неизменённый DejaVu Sans, а для интерфейса Lore Workshop — также DejaVu Sans Bold. Уведомления об авторстве и разрешениях поставляются вместе со шрифтами; в игровом моде это `assets/lore/LICENSE-DejaVu.txt`. У шрифта собственная лицензия.
-
-Условия использования кода и авторских ресурсов указаны в [LICENSE](LICENSE). Они разрешают использование в игре, но не дают общего разрешения на перепубликацию или включение файлов Showstreak в чужой дистрибутив. Собственные отдельные интеграции через публичный API можно распространять без самого Showstreak. Для Balatro Mod Manager действует [ограниченное разрешение](BMM_PERMISSION.md). Авторство и условия сторонних компонентов остаются у их создателей.
+Вместе со шрифтами DejaVu и библиотекой `json.lua` поставляются их лицензии. Условия для Showstreak приведены в [LICENSE](LICENSE). Для Balatro Mod Manager действует [ограниченное разрешение](BMM_PERMISSION.md). Самостоятельные интеграции можно распространять отдельно, указав Showstreak в зависимостях.

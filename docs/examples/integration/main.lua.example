@@ -1,4 +1,4 @@
--- Showstreak API v1 / revision 1.1.0. Learning and local testing only.
+-- Local example for Showstreak 1.6.1, API 1, revision 1.3.1. See the manifest for the minimum host version.
 -- See the repository LICENSE and README.md for deliberate local test setup.
 -- Artwork is referenced from the installed game at runtime.
 local mod = assert(SMODS.current_mod)
@@ -25,11 +25,18 @@ local function words(en_name, en_text, ru_name, ru_text)
     }
 end
 
+---@param api ShowstreakProviderAPI
 mod.showstreak_init = function(api)
     assert(api.version == 1, 'This example requires Showstreak API v1')
     local info = api.get_api_info()
     assert(info.capabilities.custom_effects == 1)
     assert(info.capabilities.start_addons == 1)
+    for _,name in ipairs({'saved_effect_versions','definition_validation','preparation_recipes','boss_programs','declared_pack_pools'})do
+        assert((info.capabilities[name] or 0)>=1,'Missing capability: '..name)
+    end
+    assert((info.capabilities.pack_pools or 0) >= 2)
+    assert(info.capabilities.action_policy_sources == 1)
+    assert(type(api.register_action_policy_source) == 'function')
     local function register(name, definition)
         local result, code, detail = api[name](definition)
         assert(result, 'Showstreak Example: ' .. name .. ': '
@@ -49,6 +56,7 @@ mod.showstreak_init = function(api)
     register('register_item', {
         id = P .. 'spare_hand', kind = 'prop',
         effect = 'hands', value = 1, price = 2, art = 'j_joker',
+        copy_safe = true, generates_items = false, content_version = 2,
         loc_txt = words('Spare Hand',
             {'{C:blue}+#1#{} hand each round', 'during the next run'},
             'Запасная рука',
@@ -65,6 +73,7 @@ mod.showstreak_init = function(api)
     register('register_item', {
         id = P .. 'short_set', kind = 'contract',
         effect = 'hands', value = -1, price = 0, reward = 2,
+        bet_tier = 'easy', content_version = 2,
         art = 'j_joker',
         loc_txt = words('Short Set',
             {'One fewer hand each round', 'Win for #2# extra stars'},
@@ -75,6 +84,7 @@ mod.showstreak_init = function(api)
     register('register_item', {
         id = P .. 'rehearsal_ticket', kind = 'trick',
         effect = 'set_deck', value = 1, price = 2,
+        copy_safe = false,
         deck = 'b_ssex_rehearsal', art = 'c_world',
         loc_txt = words('Rehearsal Ticket',
             {'Use the Rehearsal Deck', 'for the next run'},
@@ -101,8 +111,33 @@ mod.showstreak_init = function(api)
     })
 
     -- For a fixed cash change, prefer the native money effect.
-    register('register_effect', {
-        id = P .. 'lucky_tip', version = 1,
+    -- v2 receipts: vouchers activate, Bets are accepted, consumables are held.
+    register('register_item', {
+        id = P .. 'patron_case', kind = 'pack', effect = 'pack',
+        pool = 'vouchers', pack_version = 2, value = 2, choose = 1, price = 4,
+        art = 'p_arcana_normal_1',
+        loc_txt = words('Patron Case', {'Choose #2# of #1# vouchers'},
+            'Чемодан покровителя', {'Выберите #2# из #1# ваучеров'}),
+    })
+    register('register_item', {
+        id = P .. 'variety_case', kind = 'pack', effect = 'pack',
+        pool = 'mixed', pack_version = 2, value = 3, choose = 2, price = 4,
+        art = 'p_arcana_normal_1',
+        loc_txt = words('Variety Case',
+            {'Choose #2# of #1#', 'props, tricks, vouchers or Bets'},
+            'Чемодан варьете',
+            {'Выберите #2# из #1#', 'предметов, трюков, ваучеров или пари'}),
+    })
+    register('register_action_policy_source', {
+        id = P .. 'action_rules', version = 1,
+        evaluate = function(context)
+            -- This sample adds cash, not native action restrictions.
+            -- Other providers must report restrictions they actually enforce.
+            return {}
+        end,
+    })
+    local tip_definition = {
+        id = P .. 'lucky_tip', version = 2,
         kinds = {prop = true, voucher = true, contract = true},
         conditions = true, value = {min = -20, max = 20, integer = true},
         loc_txt = words('Lucky Tip', {'A seeded opening cash change'},
@@ -126,10 +161,15 @@ mod.showstreak_init = function(api)
             -- No observer is needed for this example; never grant it again.
             return true
         end,
-    })
+    }
+    register('register_effect', tip_definition)
+    -- Retain the exact v1 behavior and saved state for earlier sample series.
+    local old_tip = {};for key,value in pairs(tip_definition)do old_tip[key]=value end
+    old_tip.version=1;register('register_legacy_effect',old_tip)
     register('register_item', {
         id = P .. 'tip_envelope', kind = 'prop',
         effect = P .. 'lucky_tip', value = 2, price = 2, art = 'j_joker',
+        copy_safe = true, generates_items = false, content_version = 2,
         loc_txt = words('Tip Envelope',
             {'A lucky tip for your next run', 'Opening cash: +$2 to +$6'},
             'Конверт с чаевыми',
@@ -144,6 +184,33 @@ mod.showstreak_init = function(api)
             'Налог на чаевые',
             {'На старте теряете от $1 до $3,', 'умноженных на #2#'}),
     })
+
+    register('register_preparation_recipe', {id=P..'blueprint_entrance',version=1,
+        resources={joker_slots=1,money=2},grant={kind='joker',key='j_blueprint',quantity=1},
+        loc_txt=words('Blueprint Entrance',{'A slot, $2 and one Blueprint'},
+            'Вход с Blueprint',{'Дополнительный слот, $2 и один Blueprint'})})
+    register('register_item',{id=P..'entrance_ticket',kind='prop',effect='preparation_recipe',
+        recipe_id=P..'blueprint_entrance',price=5,art='j_blueprint',copy_safe=false,
+        loc_txt=words('Entrance Ticket',{'Prepare one Blueprint for the next run'},
+            'Входной билет',{'Один Blueprint на старте следующего забега'})})
+    register('register_boss_program',{id=P..'hands_off_hook',version=1,boss_key='bl_hook',
+        placement='penultimate',min_boss_ante=1,objective='no_manual_discards',reward=4,
+        loc_txt=words('Hands Off',{'No manual discards against The Hook'},
+            'Руки прочь',{'Без ручных сбросов против The Hook'})})
+    register('register_item',{id=P..'hands_off',kind='contract',effect='boss_program',
+        boss_program_id=P..'hands_off_hook',price=0,art='j_joker',bet_tier='normal',
+        loc_txt=words('Hands Off',{'Complete the boss goal AND win: #2# stars'},
+            'Руки прочь',{'Цель босса И победа: #2# звезды'})})
+    register('register_pack_pool',{id=P..'authored_rewards',version=1,groups={
+        {id='supplies',weight=2,entries={{item_id=P..'spare_hand',weight=2},
+            {item_id=P..'rehearsal_ticket',weight=1}}},
+        {id='commitments',weight=1,entries={{item_id=P..'stage_budget',weight=2},
+            {item_id=P..'short_set',weight=1}}}},
+        loc_txt=words('Authored Rewards',{'Declared contents'},'Авторские награды',{'Объявленное содержимое'})})
+    register('register_item',{id=P..'authored_case',kind='pack',effect='pack',
+        pool_id=P..'authored_rewards',value=3,choose=2,price=4,art='p_arcana_normal_1',
+        loc_txt=words('Authored Case',{'Choose #2# of #1# declared rewards'},
+            'Авторский чемодан',{'Выберите #2# из #1# объявленных наград'})})
 
     -- Deny is additive: another source cannot permit this Joker for a series.
     register('register_ban_source', {
@@ -161,7 +228,7 @@ mod.showstreak_init = function(api)
         {'encore', 'Encore Ticket', 'Билет на бис', 5},
     }
     register('register_start_addon', {
-        id = P .. 'pocket', version = 1,
+        id = P .. 'pocket', version = 2, starting_joker_count = 0,
         name = {['en-us'] = 'Opening Ticket', ru = 'Стартовый билет'},
         description = {
             ['en-us'] = 'Choose one ticket before each run.',

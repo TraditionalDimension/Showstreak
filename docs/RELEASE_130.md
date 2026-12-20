@@ -1,5 +1,9 @@
 # Showstreak Toolkit — 1.3.0 notes
 
+> **Archive · Toolkit 1.3.0.** For Showstreak 1.6.1 see the [current API](API.md), [Toolkit](TOOLKIT.md) and [release notes](../CHANGELOG.md).
+>
+> **Архив 1.3.0.** Актуальные [руководство](MODDING_GUIDE_RU.md) и [инструменты для 1.6.1](TOOLKIT.md#по-русски).
+
 Use this release note and the [API appendix](API_130.md) alongside the [baseline reference](API.md). Public API contract **1**, revision **1.1.0**, remains in place. Capability discovery identifies additive features; the filename of an internal content module is not a public API version.
 
 ## Gameplay and saved contracts

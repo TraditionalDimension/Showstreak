@@ -1,151 +1,89 @@
-# Showstreak 1.3.0 — player guide
+# Showstreak 1.6.1 · Player guide
 
-A win-streak campaign for Balatro, by **TraditionalDimension**. Win fresh runs, prepare in a separate shop and face changing decks, stakes and conditions.
+[Русская инструкция](PLAYER_GUIDE_RU.md) · [Download Showstreak-BMM.zip](https://github.com/TraditionalDimension/Showstreak/releases/latest/download/Showstreak-BMM.zip) · [Compatibility](KNOWN_ISSUES.md) · [Changelog](../CHANGELOG.md)
 
-[Русская инструкция](PLAYER_GUIDE_RU.md) · [Download](https://github.com/TraditionalDimension/Showstreak/releases/latest) · [Changelog](../CHANGELOG.md) · [Known limitations](KNOWN_ISSUES.md) · [Credits](../CREDITS.md)
+Beat the final Boss Blind and the Showman offers you another run with a fresh deck. Spend Stars between runs, decide how much to risk and see how long you can keep your streak alive. A loss ends the series. You can return to the main menu and **Continue** later.
 
-## Install and start
+## Install on Windows
 
-Install [Lovely](https://github.com/ethangreen-dev/lovely-injector) **0.9+** and [Steamodded](https://docs.smods.dev/Installation/Installing%20Steamodded%20windows/) **26.829.0+** separately. The tested Windows baseline uses Balatro **1.0.1o-FULL**. See [compatibility notes](KNOWN_ISSUES.md) for the scope of testing.
+1. Close Balatro. Install [Lovely 0.9.0+](https://github.com/ethangreen-dev/lovely-injector) and [Steamodded 26.829.0+](https://docs.smods.dev/Installation/Installing%20Steamodded%20windows/). Showstreak was tested with Balatro **1.0.1o-FULL**.
+2. Get **Showstreak-BMM.zip** from [Releases](https://github.com/TraditionalDimension/Showstreak/releases/latest). The source archives contain documentation. The [Toolkit](TOOLKIT.md) is for mod authors.
+3. Extract the `Showstreak` folder into `%AppData%\Balatro\Mods`. Check for `%AppData%\Balatro\Mods\Showstreak\main.lua`. If you see `Showstreak\Showstreak`, move the inner folder up one level.
+4. Launch Balatro. On the sign above Profile, choose **To Show → New Series → Standard → Start Series**. You can drag the sign by its title.
 
-1. Close Balatro completely.
-2. Download **Showstreak-BMM.zip** from [Releases](https://github.com/TraditionalDimension/Showstreak/releases/latest). The automatic GitHub source archives are not the playable mod; the separate Toolkit is for authors.
-3. Extract the archive's `Showstreak` folder into Balatro's `Mods` folder. On Windows, check `%AppData%\Balatro\Mods\Showstreak\main.lua`, without a second nested Showstreak folder.
-4. Restart Balatro and choose **To Show** on the Showstreak sign above Profile.
+If **New Series** is greyed out, this profile already has a series in progress. Choose **Continue** to pick up where you left off.
 
-Drag the sign's title area to move the panel. Its position is remembered; **Config → Reset Menu Panel Position** restores the default. **New Series** opens preset selection; **Start Series** begins it and **Customize** opens an editable draft. **Continue** resumes a saved series. Returning to the main menu or closing the game is not a loss.
+## Updating an existing series
 
-## Presets and starting rules
+**Coming from 1.5.2 or 1.6.0?** Installing 1.6.1 alone needs no extra confirmation. Your current series keeps its rules, catalog and item effects. A new series starts with all **150 built-in items**.
 
-Easy, Standard and Hard each have an ordinary and a **Casting** variant.
+1. Save your run and return to the main menu. Under **Mods → Showstreak → Saves**, choose **Create backup**. Use the same tab to inspect or restore a backup.
+2. Close Balatro. Keep a separate copy of these files and folders, where present, outside `Mods`. Paths start at `%AppData%\Balatro\`. Replace `<profile>` with your numbered profile folder.
 
-| Preset family | Blind score factor | Starting winning Ante | Allowed winning Ante | Dark Stars per completed act, when eligible |
-| --- | --- | --- | --- | --- |
-| Easy | ×0.5 | 8 | 2–10 | 1 |
-| Standard | ×1 | 8 | 4–16 | 2 |
-| Hard | ×1.25 | 10 | 6–21 | 3 |
+   | Keep together | What it restores |
+   | --- | --- |
+   | `<profile>\showstreak-a.jkr`, `<profile>\showstreak-b.jkr` | Alternating copies of Showstreak progress |
+   | `<profile>\showstreak-run.jkr` | The current run. The two progress files alone cannot recreate it. |
+   | `config\Showstreak.jkr`, `config\Showstreak\presets\` | Shared preferences and personal presets |
 
-Blind score factors change required scores, not overall difficulty by a fixed percentage. Factory rules begin with 3 ordinary stars, use three wins per act and progress from the first stake toward the eighth. Existing series retain their saved rules, including earlier Ante bounds.
+3. Keep any personal JSON files from `Mods\Showstreak\presets\import\`. Replace only the installed `Mods\Showstreak` folder. Restart Balatro with the same required mods enabled.
 
-Customization separates **starting resources** from **bounds**. Starting values apply when a fresh run begins, before deck and stake effects. For example, a base of six hands gives Black Deck five; a base of −$5 gives Yellow Deck $5. Resuming a run does not grant the starting resources again.
+If an older save needs conversion, review the prompt. **Update** creates and verifies a backup first. **Later** postpones the conversion and leaves that series on hold. To return to an older mod version, use a matching backup.
 
-Bounds limit Showstreak's own changes. They do not refill spent resources or force ordinary cards and unrelated mods to obey those limits. An effect that would cross a bound is unavailable. The required Ante is the actual victory target: starting at Ante 10 with bounds 8–10 still requires winning at Ante 10.
+Want new items in your current series? Between runs, open **Shop → Run Info → Series Rules → Add new content**. Review available additions and any change to Dark Star eligibility before confirming. Future offers can change. Current offers and previous effects stay as saved.
 
-Rules and enabled decks are fixed once a series starts. Editing a copy or choosing a new default affects future series.
+## Pick your rules
 
-## Casting and optional starting additions
+The standard presets start with **3 Stars**. Three wins complete an Act. The table shows the starting victory target and the reward for an eligible completed Act.
 
-Casting limits which Jokers can appear. Before each run, choose three of seven offered Jokers to unlock for the series; fewer choices remain when the locked roster runs out. **Unlocking allows a Joker to appear; it does not give you its card.**
+| Preset | Blind score requirement | Win Ante | Dark Stars per Act |
+| --- | ---: | ---: | ---: |
+| Easy | ×0.5 | 8 | 1 |
+| Standard | ×1 | 8 | 2 |
+| Hard | ×1.25 | 10 | 3 |
 
-Joker, the four suit Jokers, Mr. Bones and Yorick are available from the start. Yorick keeps its normal legendary sources. The first Casting candidate is revealed by default; vouchers can reveal additional positions. Unlocks survive Intermission, while the reveal vouchers do not.
+- **Casting** offers up to seven Jokers before each run. Pick three, or fewer when the roster runs low. Those Jokers can now appear throughout your series. You still have to find them.
+- **Customize** lets you change decks, starting resources and limits. Starting resources apply before deck and Stake effects. Limits constrain Showstreak effects. Check Dark Star eligibility before starting, especially with custom rules or optional starting choices such as Sleeves and Partners.
+- A compatible **Bunco** installation offers six presets with an eleven-Stake ladder. See [compatibility](KNOWN_ISSUES.md) for supported combinations.
 
-If installed and supported, **Card Sleeves, Partner and other starting categories** can be enabled before creating the series. Choose one of up to five options per enabled category, or continue without one. These additions are disabled in the six official presets. Enabling them makes a new series ineligible for Dark Stars. Keep the required integration mods installed to continue the series.
+### Playing with Polychrome Stake
 
-## Prepare the next run
+With [Polychrome Stake](https://github.com/survovoaneend/Polychrome-Stake) active, pick a Polychrome preset or enable the integration in **Customize**. Keep the mod enabled to resume that series.
 
-The shop's next-run panel shows the **deck, stake, required Ante and readiness**. Complete any pending Mask, Casting or enabled starting choice. Then buy, use or keep items, inspect **Run Info**, and start when ready.
+Draw a face-down card each Act. A Joker gives one upgrade, a 2, 3 or 4 gives that many. Choose among legal standard effects, Polychrome chips and supported modded Stakes. Your draw survives reloading. Choices accumulate until you take an Intermission. The draw shrinks to fit the remaining options and stops when none are left.
 
-- **Ordinary stars** pay for Showstreak purchases.
-- **Dollars** belong to the Balatro run.
-- **Dark Stars** belong to the profile and are recorded separately.
+Open **Stake** in the shop to see active effects, unlocks and rewards. Every full 200 points adds **1 Star** on a win, up to 5. If extra levels are locked, win with all seven standard effects active and check the point requirement for the chip you want. Unlocks earned here belong to the series.
 
-The deck-change button costs **2 stars**, then 3, 4 and so on during that preparation. The Recast item and the ordinary Showstreak shop reroll are separate actions. Showstreak rerolls refresh regular item offers, not every shop slot.
+## Prepare for the next run
 
-| Action | Result |
+In the [Showstreak shop](media/shop.png), check your deck, Stake and Win Ante. Use **Run Info** to inspect modifiers and starting resources. Resolve pending choices, such as a new Act condition or Casting, then choose **Start Run**. Spend Stars here and dollars during the Balatro run.
+
+| Item | How to use it |
 | --- | --- |
-| Buy or take a Prop/Trick | It enters held inventory. Use it to apply its effect. |
-| Use a Prop | Prepare its effect for the next run. |
-| Use a Trick | Perform its stated action. |
-| Buy or take a voucher | Activate it immediately for the duration shown on the card. |
-| Open a pack | Choose the displayed number of rewards. Consumables enter inventory; vouchers and Bets apply immediately. |
-| Accept a Bet | Accept its terms for the next run. At most two can be active. |
+| 28 Props | Store one, then use it before a run. **Front Row** costs 4 Stars and pays $2 each time you beat a Blind in one hand that run. |
+| 42 Tricks | Save them for the right moment. You can **Keep** Double Applause at zero Stars and **Use** it after earning some. |
+| 38 Vouchers | Activate on purchase. **Variety Show** replaces the first regular item you buy in each Showstreak shop with a different one at half price, rounded down. |
+| 30 Bets | Accept up to two compatible Bets for the next run. |
+| 12 packs | Pick the rewards shown. [Dressing Room](media/dressing-room.png) lets you take one Prop and one Consumable. Benefit Night accepts a Bet and stores its paired Prop. |
 
-**Buying is not using.** Advance Payment in your inventory does not grant its $9 until you use it. Held items carry between runs; next-run preparations apply to the run you are about to start. Read each card for its duration and restrictions. Discarding a held item gives no refund.
+A full inventory? Discard an item from inside the pack to free a slot. Discarding gives no refund. A blocked pick costs no choice. **Reroll** changes the two regular offers and leaves packs and the voucher in place. Browse all items under **Mods → Showstreak → Content catalog**.
 
-The **?** button opens the illustrated shop guide. **Run Info** lists preparations, sources, promised starting Jokers and boss-objective progress. Older saves may have incomplete source history. **Mods → Showstreak → Shop catalog** lets you browse registered items, prices and sources, including compatible additions from other mods; a listed item may still be unavailable under the current series' rules.
+### Why did I miss a Bet bonus?
 
-### Bets and packs
+[Read each Bet](media/bets.png) before accepting. **Original Cast** asks you to keep your first two Jokers until victory. **Last Cent** checks for a balance between zero and $3 *before* the final payout. Conditional bonuses require winning the whole run.
 
-Bets are grouped into **Easy / Normal / Hard**, with additional offers on each column's own pages. External Bets without a difficulty appear under **Other**. The two-Bet acceptance limit applies regardless of the number offered.
+On the victory screen, hover or focus a missed Bet to see the target, what happened and the lost bonus. Older saves may lack the details. The run still counts as a win. With **Double Ticket**, meeting two conditional Bets earns another 2 Stars.
 
-Boss-objective Bets require both the task and a victory in the whole run. Only one boss schedule can be accepted, including **On a Needle**; a compatible ordinary Bet can use the other slot. Failing an objective loses its bonus, not the whole run. Inspect its progress in Run Info.
+## What carries over?
 
-Version 1.3.0 adds voucher packs and mixed Variety packs. Taking a reward inside a purchased pack costs no additional stars. Each choice checks prerequisites, inventory space and Bet conflicts again; a blocked choice does not consume a pick. Vouchers and Bets take effect as soon as you select them.
+- **Intermission** can appear after three completed Acts. Accept to restart at Act 1 with your starting Stars, clearing held items, vouchers, preparations and accumulated conditions. Your streak, Casting unlocks and profile progress survive. Decline to keep going with your current setup.
+- **Showlection** records the Jokers you still own and cards left in your deck at each victory eligible for Dark Stars. You can discover variants before the Act ends. **Mod collection** is optional and off by default.
+- **Dark Stars** stay on your profile after defeat. You can spend them in the **Dark Star Exchange** for the Showman’s US national debt challenge. Winning runs also contribute final cash after Cash Out multiplied by total spending, with each figure rounded up.
 
-Chance items are consumed whether they succeed or fail. Their result screen shows what actually happened. Reopening a result does not roll again. See the [changelog](../CHANGELOG.md) for the complete new-item list; use the in-game catalog to inspect current cards.
+## Settings and help
 
-## Acts, Masks, Intermission and results
+Use Balatro’s language selector for the 15 supported locales. In **Mods → Showstreak → Config**, adjust dialogue, voice, effects and motion separately. If help icons are missing, enable **Tooltips and ? icons**. Under **Rules**, use **Edit a Copy → Save Copy** to make a preset for future series. **Open Folder** shows where to put preset JSON files. Select **Refresh** after copying them.
 
-Wins advance the streak and complete acts. Masks add lasting conditions between acts; **Tonight** is a temporary condition for one run. A Mask's category is shown before acceptance. Inspecting it does not accept it; after acceptance, acknowledge its revealed effect before starting.
+To uninstall, close Balatro and remove only `Mods\Showstreak`. Your profile files stay in place. If a series cannot resume, check its required mods before restoring a backup. For [bug reports](https://github.com/TraditionalDimension/Showstreak/issues), include versions, other mods, steps to reproduce and relevant error text from `Mods\lovely\log`.
 
-Conditions come from the series' saved catalog and must fit its rules. An active family is not offered again. Older series do not automatically gain every condition introduced by a later mod version.
-
-An optional **Intermission** can be offered after completing at least three acts in the current segment. The offer is random. Accepting it:
-
-- Preserves the total win streak, profile Dark Stars, settled records, Casting unlocks and series rules.
-- Clears held items, vouchers, accumulated conditions and next-run preparations.
-- Resets ordinary stars and local act/stake progression to the series' starting values.
-
-You may decline and continue with the accumulated effects. Older series without an Intermission policy retain their original progression. Read the offered terms before accepting.
-
-A loss ends the series. Starting again creates a new inventory and ordinary-star balance. Endless is not part of the streak flow.
-
-## Dark Stars and Lore
-
-Eligible official presets award **1 / 2 / 3 Dark Stars** for Easy / Standard / Hard when a victory completes an act, including their Casting variants. Custom rules or deck selection, enabled starting additions and foreign Showstreak gameplay content can make a new series ineligible. Check the eligibility line before starting.
-
-Props, vouchers and conditions acquired during an eligible series do not by themselves remove its eligibility. Dark Stars persist through losses, new series and restarts, separately for each profile. Updating the mod does not retroactively award them to older progress.
-
-**Lore is still in development.** The normal Lore screen preserves your balance but does not offer a player story catalog. The separate [Toolkit](TOOLKIT.md) includes the Lore Workshop for authors; it is not needed to play and does not unlock finished player Lore.
-
-## Update and protect your saves
-
-Close Balatro before replacing the mod. Back up these files together, keeping the profile directory they came from:
-
-| Data | Location within Balatro's save directory |
-| --- | --- |
-| Campaign and profile progress | `<profile>/showstreak-a.jkr` and `<profile>/showstreak-b.jkr` |
-| Current Showstreak run | `<profile>/showstreak-run.jkr` |
-| Shared preferences | `config/Showstreak.jkr` |
-| Personal presets | `config/Showstreak/presets` |
-
-On Windows the save directory is `%AppData%\Balatro`; profile folders are numbered. Also preserve personal JSON files you placed in the old mod's `presets/import` folder. Keep backups outside `Mods`, then replace only `Mods/Showstreak`. Fully restart the game so Lovely applies the updated patches.
-
-The alternating A/B campaign files and the current-run file serve different purposes. The campaign pair alone cannot reconstruct a missing current run. Ordinary Balatro's `save.jkr` remains separate.
-
-### Updating a save and adding content are separate
-
-If the save format requires an update, Showstreak explains the changes and waits for confirmation. It makes and verifies a backup before migrating. **Later** leaves the original files untouched, but a series needing migration cannot continue yet. A failed backup or changed source prevents the operation.
-
-**Mods → Showstreak → Saves** contains manual backup verification and restore tools. Restore protects the current state with a safety backup first. Returning to an older mod version requires a matching older backup; reverse migration is not provided.
-
-An existing series keeps its rules and catalog apart from explicitly previewed compatibility corrections. To include compatible new entries, use **Rules → Add new content** between runs. This is a separate previewed, backed-up choice. It does not restart the series or replace its existing rules. Future offers can change after the catalog expands.
-
-Keep required content providers installed. Saves retain definitions, but do not bundle another mod's code or textures. A missing required provider can block continuation even if you have not purchased one of its items.
-
-## Settings, languages and presets
-
-The configuration includes preferences, rules, mod compatibility, the shop catalog and save tools. Dialogue, voice, effect sounds and reduced motion have separate settings shared across profiles. Showstreak also respects Balatro's reduced-motion setting.
-
-Showman's voice is prepared in memory from your installed game's sounds. Original or processed game voice files are not included in the player archive; no audio download is needed. The native voice is used if preparation fails.
-
-Use Balatro's own language selector. UI and dialogue cover **15 locales**: English, Russian, German, Spanish for Spain and Latin America, French, Indonesian, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Simplified Chinese and Traditional Chinese. See [known limitations](KNOWN_ISSUES.md) for translation and controller coverage.
-
-The Rules page keeps built-in presets read-only. **Edit a Copy** creates a draft, **Save Copy** saves a named preset, and **Make Default** selects it for future series.
-
-- **Open Folder** opens `config/Showstreak/presets`; **Export** writes to its `exports` subfolder.
-- **Import Files** reads JSON from the mod's `presets/import` folder and copies validated presets to your personal folder. The source remains intact.
-- Use **Refresh** after placing JSON directly in the personal folder.
-- Examples are included in the installed mod's `presets/examples`.
-
-Importing neither starts a series nor changes its default. Missing required mods or unavailable decks can prevent starting a preset. The mod's root `config.lua` contains factory values; your personal settings are in `config/Showstreak.jkr`.
-
-## Compatibility, removal and support
-
-The Mods report distinguishes a registered integration from a merely loaded mod. An integration badge does not guarantee every feature of another mod is compatible; custom decks need support from an adapter. Check the [compatibility notes](KNOWN_ISSUES.md) when combining mods.
-
-To uninstall, close Balatro and remove only `Mods/Showstreak`. Progress and personal settings remain in the save directory. Continuing a saved series requires reinstalling Showstreak and its required providers.
-
-Report reproducible problems through [GitHub Issues](https://github.com/TraditionalDimension/Showstreak/issues), with the mod/game/loader versions, operating system, other mods, steps to reproduce and relevant error text. Lovely logs are in `Mods/lovely/log`. Keep an unchanged copy of a failing save when reporting a save issue.
-
-Use of Showstreak's files is governed by [LICENSE](../LICENSE). Keep the installed mod folder intact; attribution is listed in [CREDITS](../CREDITS.md).
+[Showstreak](../README.md) · [Credits](../CREDITS.md) · [License](../LICENSE)

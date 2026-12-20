@@ -1,16 +1,17 @@
 # Showstreak API reference
 
-Showstreak **1.3.0** · API contract **1** · revision **1.1.0**  
-Author: TraditionalDimension
+**Showstreak 1.6.1** · API contract **1** · revision **1.3.1** · [Toolkit](TOOLKIT.md) · [Sample mod](examples/integration/README.md)
 
-This reference covers the established API and the current 1.3.0 metadata. Read the [1.3.0 appendix](API_130.md) for complete version-2 pack receipts, action policies, safe-copy and Bet-tier rules, and starting-Joker occupancy. The [Toolkit guide](TOOLKIT.md) separates integration examples from the standalone story editor.
+Start with the [English guide](MODDING_GUIDE_EN.md) or [руководство на русском](MODDING_GUIDE_RU.md). For an existing integration, check the [1.6.1 compatibility notes](API_160.md) and the [provider methods](#2-public-entry-points).
 
-This reference describes the implemented extension contract. The practical
-[English](MODDING_GUIDE_EN.md) and [Russian](MODDING_GUIDE_RU.md) guides explain
-how to build, test and maintain an integration. The complete executable example
-is supplied as [inert source files](examples/integration/README.md), including
-[main.lua.example](examples/integration/main.lua.example). Rename them only in a
-separate test mod as explained there.
+| Task | Reference |
+| --- | --- |
+| Validate registrations and diagnose failures | [Metadata](#3-metadata-and-diagnostics) · [Error codes and console logs](API_131.md) |
+| Add items and control when they appear | [Item fields](#4-items-fields) · [Pack pools, policies and Bet tiers](PACKS_AND_POLICIES.md) |
+| Preview a purchase or read the next run | [Stake keys, resource bundles and actions](API_132.md) · [Preparation and run views](API_133.md#public-state-views-and-reasons) |
+| Support an older save | [Exact effect versions](API_133.md#exact-saved-effect-versions) · [Frozen series](#14-frozen-series-compatibility-and-intermission) |
+| Author a line for the Showman | [Reactions](#11-showman-reactions) · [Expressions](#presentation-and-preview) · [Cycles](API_141.md#showman-cycles-and-new-events) |
+| Integrate a Joker with the collection | [Showlection](SHOWLECTION_API.md) · [Metadata](API_140.md) · [Reachable stickers](API_141.md) |
 
 ## 1. Initialization and ownership
 
@@ -38,16 +39,16 @@ provider during successful initialization. Do not also call the hook manually.
 Showstreak loads at priority `10000010`; the SDK's priority `0` deliberately tests
 the early path. A dependency alone does not replace the hook.
 
-Declare `Showstreak (>=1.1.0)` for the baseline contract, or
-`Showstreak (>=1.3.0)` when requiring the additions documented here. Query the
-relevant capabilities as well; the API revision alone does not identify them. Keep the provider ID
+Declare the minimum Showstreak version your integration needs. The supplied
+example requires `Showstreak (>=1.4.0)`. Check each required capability
+with `api.get_api_info()` before registering. Keep the provider ID
 stable. `ShowstreakExample` owns the prefix `showstreakexample_`, regardless of
 its SMODS prefix `ssex`. Normalization lowercases the provider ID, replaces each
 non-alphanumeric/underscore character with `_`, and appends `_`. Namespaced IDs
 must match `^[a-z][a-z0-9_]*$`. Colliding normalized provider namespaces fail.
 Native Back keys follow SMODS naming, not this item namespace rule.
 
-Registrations return `id`/`key`, or `nil, code, detail`. Successful initialization
+Except for the legacy collection-axis call, registrations return `id`/`key`, or `nil, code, detail`. Successful initialization
 returns `true`. Existing callers that read only the first two values remain valid.
 An initialization error is not a transaction: earlier successful registrations
 in the same failed hook are not rolled back. Correct the error and restart.
@@ -55,8 +56,7 @@ in the same failed hook are not rolled back. Correct the error and restart.
 ## 2. Public entry points
 
 Unless qualified otherwise, these are functions on `Showstreak`. A facade
-returned by `for_provider(id)` contains the eight registration methods and the
-nine query/event methods explicitly listed as facade methods below.
+returned by `for_provider(id)` exposes 34 methods. Fourteen register definitions, including one legacy call. The other twenty read state, validate definitions, preview actions or request dialogue.
 
 | Function | Result / purpose | Facade |
 | --- | --- | --- |
@@ -64,13 +64,29 @@ nine query/event methods explicitly listed as facade methods below.
 | `register_deck(def)` | Existing native Back key | Yes |
 | `register_condition(def)` | Namespaced condition ID | Yes |
 | `register_mask(def)` | Alias of `register_condition` | Yes |
-| `register_effect(def)` | Namespaced custom effect ID | Yes |
+| `register_effect(def)` | Current namespaced custom effect ID | Yes |
+| `register_legacy_effect(def)` | Exact older effect version; preserves current metadata | Yes |
+| `register_preparation_recipe(def)` | Data-only preparation declaration, schema 1 | Yes |
+| `register_boss_program(def)` | Data-only boss declaration, schema 1 | Yes |
+| `register_pack_pool(def)` | Data-only declared pool, schema 1 / algorithm 3 | Yes |
 | `register_ban_source(def)` | Namespaced deny source ID | Yes |
 | `register_start_addon(def)` | Namespaced start category ID | Yes |
 | `register_showman_reaction(def)` | Namespaced reaction ID | Yes |
-| `register_action_policy_source(def)` | Declares action restrictions; see [1.3.0](API_130.md#action-policy-sources) | No |
+| `register_action_policy_source(def)` | [Declared action restrictions](PACKS_AND_POLICIES.md#action-policy-sources) | Yes |
+| `register_collection_axis(def)` | Legacy only. Returns the registered ID or `false, code`. With `collection_axes=0`, new axes have no effect on goals. | Yes |
+| `get_collection_info()` | [Collection policy and counts](SHOWLECTION_API.md) as a copy | Yes |
 | `get_api_info()` | Copied API metadata | Yes |
 | `get_api_error()` | Latest copied diagnostic, or nil | Yes |
+| `get_registration_schema(kind?)` | Item fields and constraints, optionally filtered by item kind | Yes |
+| `get_definition_schema(kind)` | Full copied registration schema for a definition kind | Yes |
+| `validate_definition(kind, def, options?)` | Shared pure preflight and aggregate diagnostics | Yes |
+| `get_contract_versions(kind, id)` | Available exact versions; effect only | Yes |
+| `get_preparation_info(options?)` | Copied preparation projection | Yes |
+| `get_run_info(options?)` | Matching saved/live run view | Yes |
+| `get_series_info()` | Copied series, records and reward-policy view | Yes |
+| `query_item_availability(id, options?)` | Allowed/reason/detail plus ordered reasons | Yes |
+| `preview_item_action(id, options?)` | Pure copied action projection | Yes |
+| `get_diagnostic_report()` | Plain text report for the active host | Yes |
 | `get_catalog(campaign?)` | Copied frozen/live catalog | Yes |
 | `get_effect_info(id, campaign?)` | Copied effect metadata | Yes |
 | `preview_effect(id, value, campaign?)` | Copied visible effect description | Yes |
@@ -92,8 +108,8 @@ use their hook and singular `initialize_integration`. Other `core`, `api` helper
 UI, lifecycle and serialization functions are internal. The public API does not
 expose preset registration, arbitrary save migration, arbitrary instant trick
 callbacks, arbitrary pack-pool generators or a general shop replacement.
-The supported `vouchers` and `mixed` pack pools are available in 1.3.0 through
-`pack_version=2`; they do not expose arbitrary pool registration.
+The supported `vouchers` and `mixed` pack pools are available with
+`pack_version=2`. Declared data-only pools use `register_pack_pool` and `pack_version=3`; see [declared pools](API_133.md).
 
 The facade also has `provider`, `version`, `revision`. It binds `provider` without
 altering `SMODS.current_mod`. An explicitly different provider is rejected.
@@ -101,23 +117,34 @@ Direct registration infers the current mod or accepts an enabled loaded provider
 
 ## 3. Metadata and diagnostics
 
-`get_api_info()` returns `version=1`, `revision='1.1.0'`, `ready`,
+`get_api_info()` returns `version=1`, `revision='1.3.1'`, `ready`,
 `registration_open`, `capabilities`, `item_effects`, `condition_effects`, and
 `condition_categories`. Effect maps are boolean membership maps. Registered
 custom effects appear in the appropriate maps; categories are `economy`,
 `blinds`, `resources`. Query the maps instead of assuming all future revisions
 have exactly the same capabilities.
 
-| Capability | Value in Showstreak 1.3.0 |
+| Capability | Value in Showstreak 1.6.1 |
 | --- | --- |
 | `items`, `decks`, `conditions`, `masks` | 1 |
 | `casting_reveal`, `ban_sources`, `object_ban_query` | 1 |
 | `custom_effects`, `start_addons` | 1 |
 | `pack_pools` | 2 |
+| `saved_effect_versions`, `definition_validation`, `context_aliases` | 1 |
+| `preparation_view`, `series_view`, `action_reasons` | 1 |
+| `preparation_recipes`, `boss_programs`, `declared_pack_pools` | 1 |
 | `action_policy_sources` | 1 |
+| `collection` | 1 |
+| `collection_axes` | 0 (legacy registrations do not create goals) |
 | `provider_facade`, `initialization_hook`, `diagnostics` | 1 |
 | `showman` | 2 |
-| `showman_compact_text`, `showman_preview` | 1 |
+| `showman_compact_text`, `showman_preview`, `showman_cycles` | 1 |
+| `collection_sticker_policy` | 1 |
+| `registration_schema`, `item_availability`, `set_stake` | 1 |
+| `set_stake_key`, `resource_bundles`, `item_action_preview`, `diagnostic_report` | 1 |
+
+The table lists the capabilities loaded by the SDK model. In game, additional
+modules may expose `run_spending` and `lore`. They add no provider facade methods.
 
 The latest diagnostic has `operation`, `code`, `field`, `provider`, `id`,
 `message`; unknown metadata may be absent. The short `code` remains suitable for
@@ -130,6 +157,15 @@ Common codes: `registration_closed`, `data_only`, `provider`, `id`, `namespace`,
 `showstreak_init`, `initialization_error`. Native center errors retain the
 underlying error string. Diagnostics sanitize thrown non-string error objects.
 
+The host also reports `registration_error` for an unexpected registration exception,
+`deck_baseline` for invalid or failing runtime baselines, and
+`action_policy_error` for invalid, failing or recursive policy evaluation.
+Malformed effect preview rows identify `preview.text` or its row. Failed effect
+queries update the latest diagnostic; successful queries still need not clear it.
+Do not display technical diagnostic messages or stack traces as player-facing
+card text. Use a short localized explanation and retain details for console QA.
+[Console logging](API_131.md#console-diagnostics) is optional and off by default.
+
 Except for documented callbacks, definitions contain finite numbers, strings,
 booleans and plain acyclic tables. Functions, userdata, metatables, NaN and
 infinities cannot be frozen into a series. Arrays must be dense where specified.
@@ -140,11 +176,11 @@ Do not mutate registries, copied metadata or saved catalogs to register content.
 | Field | Contract |
 | --- | --- |
 | `id`, `provider` | Namespaced ID; provider inferred/bound when omitted |
-| `kind`, `effect`, `value` | Required supported combination below |
+| `kind`, `effect`, `value` | Required supported combination below; omit `value` only for `set_stake` with `stake_key` |
 | `price` | Integer 0–999 Gold Stars; contracts require 0 |
 | `art` | Existing native or registered SMODS center key |
 | `atlas`, `pos` | Alternative known atlas, integer x/y 0–9999 |
-| `loc_txt` | Native localization data; English fallback recommended |
+| `loc_txt` | Optional `{name,text}` or language map of those entries; limits below |
 | `content_version` | Integer 1–999999, default 1; not a migration hook |
 | `weight` | Integer 1–100, default 1 |
 | `family`, `family_weight` | Namespaced group, integer 1–100, default 1 |
@@ -152,10 +188,26 @@ Do not mutate registries, copied metadata or saved catalogs to register content.
 | `reward` | Integer 0–999; required for contracts, optional for Ante tricks |
 | `max_once` | Optional boolean, Ante tricks only |
 | `deck` | Existing supported Back for `set_deck` only |
-| `pool`, `choose` | Legacy packs: `props`/`tricks`, choose 1–`value`; [version 2 also supports vouchers/mixed](API_130.md#pack-pools-capability-2) |
-| `pack_version`, `pack_expandable`, `max_options` | Version 2 normalizes to expandable, maximum 6; see [pack contract](API_130.md#pack-pools-capability-2) |
+| `pool`, `choose` | Legacy packs: `props`/`tricks`, choose 1–`value`; [version 2 also supports vouchers/mixed](PACKS_AND_POLICIES.md#pack-pools-capability-2) |
+| `pack_version`, `pack_expandable`, `max_options` | Version 2 normalizes to expandable, maximum 6; see [pack contract](PACKS_AND_POLICIES.md#pack-pools-capability-2) |
+| `stake_key` | `set_stake` trick only; native `stake_*` key, exclusive with authored `value`; see [key assignment](API_132.md#immediate-selected-stake-assignment) |
+| `bonus_effects` | Narrow map of 1–8 secondary native resource deltas on a resource prop/contract/voucher; see [bundles](API_132.md#resource-bundles) |
 | `bet_tier` | Optional contract difficulty: `easy`, `normal`, `hard`; otherwise Other |
-| `copy_safe`, `generates_items` | Explicit Reprise opt-in and item-generator exclusion; see [metadata](API_130.md#bet-difficulty-and-reprise-metadata) |
+| `copy_safe`, `generates_items` | Explicit Reprise opt-in and item-generator exclusion; see [metadata](PACKS_AND_POLICIES.md#bet-difficulty-and-reprise-metadata) |
+
+Only the listed fields and host-owned `lifetime`, `activation`, `visual` are
+accepted. Unknown top-level fields return `field`; do not copy a whole native
+definition or frozen catalog entry into registration. Internal `boss_program`, `reward_by_stake`, `shop_credits`, `effect_provider`,
+`effect_version` and `family_weight_num` are not registration fields.
+`bet_tier` belongs to contracts only; `copy_safe` and `generates_items` must be
+booleans. Missing `bet_tier` means Other; an unsupported string is rejected.
+
+For item `loc_txt`, each entry needs a nonempty name of at most 200 bytes and a
+dense array of 1–12 text strings, each at most 1000 bytes. A direct entry or a
+nonempty language-to-entry map is accepted. An `en-us`/`default` fallback is
+recommended for items, but not required; a Russian-only item map is valid.
+Conditions and custom-effect definitions require that fallback when using a
+language map. Byte limits are UTF-8 byte lengths, not character counts.
 
 Explicit `atlas` takes precedence over `art`. Register custom atlases first.
 Native atlases include `Joker`, `Tarot`, `Voucher`, `Booster`, `centers`. Static
@@ -188,7 +240,7 @@ test resulting bounds. Contributions to one modifier add, rather than compound.
 For version-2 packs the receipt follows the selected kind: Props/Tricks go into
 inventory, vouchers activate immediately, and Bets are accepted immediately.
 Selections cost no additional stars and recheck capacity and eligibility. A
-blocked choice is not consumed. See the [version-2 receipt contract](API_130.md#pack-pools-capability-2).
+blocked choice is not consumed. See the [version-2 receipt contract](PACKS_AND_POLICIES.md#pack-pools-capability-2).
 
 Props/tricks enter held inventory when bought or taken. Purchase does not use
 them. Contracts are free to accept; their reward requires the relevant win.
@@ -202,7 +254,7 @@ normal voucher reset at Intermission. A prerequisite permits its upgrade only
 after the parent is owned. Both owned entries contribute; the chain is cumulative.
 
 Tricks: `reveal`, `reveal_all`, `deck`, `set_deck`, `remask`, `remove_condition`
-all use value 1; `stake` uses -1; `ante` uses a nonzero integer -15–15. A named
+all use value 1; `stake` uses -1; [`set_stake`](API_132.md#immediate-selected-stake-assignment) accepts an integer target 1–999 or a `stake_key` without authored `value`, with a runtime Stake-pool check; `ante` uses a nonzero integer -15–15. A named
 `set_deck` requires a supported `b_...` Back; a modded Back needs its adapter.
 It is eligible only when the target deck is enabled for the series and differs
 from the next deck. It retains the next seed without drawing the deck bag again.
@@ -231,7 +283,8 @@ assert(api.register_item {
 
 ## 5. Native deck adapters
 
-`register_deck` fields: `key`, `provider`, `version`, `baseline`. Key must be an
+`register_deck` fields: `key`, `provider`, `version`, `baseline`; unknown fields
+return `field`. Key must be an
 already registered native Back matching `^b_[%w_]+$`; a key cannot be adapted
 twice. Version is integer 1–999999, default 1. This API describes a Back's starting
 resources; `SMODS.Back` implements the actual bonus and localization.
@@ -321,7 +374,7 @@ tricks and arbitrary native lifecycle hooks are not provided by this contract.
 | `version` | Integer 1–999999, default 1 |
 | `kinds` | Boolean map of prop/voucher/contract; required |
 | `conditions` | Optional boolean; permits custom condition tiers |
-| `value` | `{min, max, integer?}`; finite -1e12–1e12, min ≤ max |
+| `value` | Required `{min,max,integer?}`; finite bounds in -1e12..1e12, min <= max |
 | `loc_txt` | Optional same localized shape as conditions |
 | `apply` | Required `function(value, context)` |
 | `resume` | Optional `function(value, context, saved_state_copy)` |
@@ -439,7 +492,7 @@ built-in Dark Stars.
 | `display` | Required `function(entry_copy, context)` → description |
 | `apply` | Required `function(entry_copy, context)` |
 | `resume` | Optional `function(entry_copy, context)` |
-| `starting_joker_count` | Optional integer 0–999, conservative maximum occupied starting Joker slots; see [1.3.0 rules](API_130.md#starting-additions-declared-joker-occupancy) |
+| `starting_joker_count` | Optional integer 0–999, conservative maximum occupied starting Joker slots; see [slot rules](PACKS_AND_POLICIES.md#starting-additions-declared-joker-occupancy) |
 
 Localized string maps require `en-us`. Strings are nonempty, at most 600 bytes,
 without forbidden control characters. These are strings, not native card
@@ -548,11 +601,16 @@ instead of repeatedly emitting one event to force speech.
 
 ### Presentation and preview
 
-Canonical expressions: `neutral`, `pleased`, `curious`, `questioning`,
+The built-in expression names are `neutral`, `pleased`, `curious`, `questioning`,
 `concerned`, `joyful`, `playful`, `surprised`, `awkward`, `embarrassed`, `relaxed`,
 `thoughtful`, `confident`, `skeptical`, `annoyed`, `crying`, `calm`, `uncertain`,
-`serious`, `angry`, `smirking`. Metadata also lists supported aliases; aliases
-reuse an existing pose and are not additional drawings.
+`serious`, `angry`, `smirking`, `affectionate`, `laughing`, `startled`, `asleep`,
+`eager_grin`, `teasing`, `tense` and `moved`. Version 1.6.1 adds `eye_roll`,
+`monocle`, `skull`, `dizzy`, `speechless` and `side_smirk`. See the
+[portrait frame map](ASSET_LAYOUT.md#showman-atlas) for frames 65–70.
+The one-sided `side_smirk` uses its own frame. Existing `smirking` and its
+alias `smug` still select frame 29. Query the host's `showman_reaction` schema
+before using the new names with older hosts.
 
 Gaze: `center`, `left`, `right`. Deliveries: `calm`, `bright`, `soft`, `question`,
 `dry`, `measured`, `hushed`, `firm`, `celebrate`. Delivery metadata includes pace,
@@ -595,6 +653,8 @@ not add a provider gameplay capability. It cannot grant rights to supplied art.
 | Condition/effect `loc_txt` | Validated native description shape |
 | Start addon labels/display | Plain string or language → string |
 | Showman `text`/`compact_text` | Language → 1–4 plain source strings |
+
+For `set_stake`, `#32#` is the localized target-stake name; see [stake keys](API_132.md).
 
 Item variables: `#1#` value; `#2#` contract/Ante reward or pack choice count;
 `#3#` value accumulated through its voucher prerequisite chain. Native fractional
@@ -641,8 +701,8 @@ draws. A registered effect follows its contributing item's/condition's normal
 lifetime. It does not gain a bypass around this reset.
 
 Required format or compatibility-metadata updates now use an explicit, backed-up
-migration to schema 7. Existing catalogs remain frozen unless the player accepts
-the separate additive content update between runs. See [1.3.0 notes](RELEASE_130.md).
+migration to schema 8. See [records and reward policy](API_133.md#series-records-migration-and-rewards). Existing catalogs remain frozen unless the player accepts
+the separate content update between runs. See [saved definitions](API_133.md).
 Providers must not bypass these steps by rewriting saves or removing required content.
 
 Foreign gameplay content and enabled starting addons affect eligibility for
@@ -680,3 +740,8 @@ The supplied SDK is for learning/local testing. Ship an independently written
 integration as a separate mod depending on Showstreak. Do not bundle Showstreak
 runtime, assets, docs, supplied examples or player saves. The existing limited
 terms, not an open-source license, govern these files: see [LICENSE](../LICENSE).
+
+
+## Collection metadata
+
+`get_collection_info()` returns copied collection policy/count metadata. `register_collection_axis(definition)` remains a legacy registration only; `collection_axes=0` means axes do not add goals or invoke callbacks. See [API_140.md](API_140.md).

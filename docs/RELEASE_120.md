@@ -1,8 +1,8 @@
 # Author notes for Showstreak 1.2.0 / Авторам дополнений
 
-> Historical notes for 1.2.0. For Showstreak 1.3.0 use [current release notes](RELEASE_130.md), [API additions](API_130.md) and [Toolkit](TOOLKIT.md). In 1.3.0 saves use schema 7 and Workshop has RU/EN UI; references to schema 5 and English-only UI below describe 1.2.0.
+> **Archive · Toolkit 1.2.0.** For Showstreak 1.6.1 see the [current API](API.md), [Toolkit](TOOLKIT.md) and [release notes](../CHANGELOG.md).
 >
-> Исторические примечания к 1.2.0. Текущая 1.3.0 использует схему сохранения 7 и редактор с RU/EN интерфейсом; схема 5 и английский интерфейс ниже относятся к 1.2.0.
+> **Архив 1.2.0.** Актуальные [руководство](MODDING_GUIDE_RU.md) и [инструменты для 1.6.1](TOOLKIT.md#по-русски).
 
 ## English
 

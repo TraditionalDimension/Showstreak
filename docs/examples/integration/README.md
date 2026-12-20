@@ -1,75 +1,54 @@
-# ShowstreakExample — local SDK mod / локальный пример
+# ShowstreakExample
 
-Provider: `ShowstreakExample` · native prefix: `ssex` · version: 1.1.0.
+[Toolkit 1.6.1](../../TOOLKIT.md) · [English guide](../../MODDING_GUIDE_EN.md) · [Русское руководство](../../MODDING_GUIDE_RU.md) · [API](../../API.md) · [По-русски](#по-русски)
 
-This repository keeps the sample inert. For deliberate local testing alongside
-Showstreak 1.3.0, create `Mods/ShowstreakExample`, copy
-[ShowstreakExample.json.example](ShowstreakExample.json.example) and
-[main.lua.example](main.lua.example) there, and remove the final `.example`
-suffix from each file. Keep Showstreak installed separately and restart Balatro.
-Use a new test series and a separate profile. The initialization hook supports
-both earlier and later loading. The sample references installed game art.
+The combined example gives a new series a Rehearsal Deck, an optional Opening Ticket and a set of shop items. Try a run with the deck, then compare your starting cash with the resource declaration in `main.lua`.
 
-В репозитории пример не исполняется. Для локальной проверки рядом с Showstreak
-1.3.0 создайте `Mods/ShowstreakExample`, скопируйте два файла по ссылкам выше и
-уберите только последний суффикс `.example`: останутся `ShowstreakExample.json`
-и `main.lua`. Перезапустите Balatro и используйте отдельный профиль с новой
-тестовой серией. Hook поддерживает загрузку до и после Showstreak.
+**Tested host** 1.6.1 · **API** 1, revision 1.3.1 · **Example** 1.3.3 · **Minimum dependency** Showstreak 1.4.0
 
-The sample version/minimum dependency stays 1.1.0 because it teaches the
-established API contract. It does not demonstrate every 1.3.0 addition. In
-particular, Opening Ticket omits `starting_joker_count`, so its saved occupancy
-is unknown even though its callback grants dollars. Select None when trying
-Blue Skittles/Red Brain, or author a new versioned category with an explicit zero.
-It also omits `bet_tier` and `copy_safe`: its Bet appears under Other and external
-consumables are not automatically eligible for Reprise. See [API additions](../../API_130.md).
+## Install a local copy
 
-Минимальная зависимость и версия примера 1.1.0 оставлены для базового контракта.
-Пример не объявляет `starting_joker_count`, `bet_tier` и `copy_safe`: вместимость
-считается неизвестной, пари попадает в Other, расходники не допускаются к Reprise
-автоматически. Для Blueprint/Brainstorm выберите «Нет» или напишите новую
-версионированную категорию с явным нулём. Подробности — в [API 1.3.0](../../API_130.md).
+Use an isolated test setup with Showstreak installed. This example changes the available catalog and bans Credit Card in the series.
 
-[English guide](../../MODDING_GUIDE_EN.md) · [Русское руководство](../../MODDING_GUIDE_RU.md) · [Toolkit](../../TOOLKIT.md)
+1. Extract the [Toolkit](../../TOOLKIT.md) outside `Mods`. Copy its `ShowstreakExample` folder into `Mods` next to `Showstreak`.
+2. If you prefer the files here, create the same folder and save [the manifest](ShowstreakExample.json.example) as `ShowstreakExample.json` and [the source](main.lua.example) as `main.lua`. Use this **instead of** the Toolkit copy.
+3. Restart Balatro and create a new test series. Look for the example in the content catalog. Shop offers depend on the seed.
+4. Turn on **Opening Ticket** in Custom rules to see five choices and None. Pick one, start the run, save and resume. The award should appear once.
 
-All IDs below except the native Back have prefix `showstreakexample_`.
-Все ID ниже, кроме игровой колоды, начинаются с `showstreakexample_`.
+```text
+Mods/
+  Showstreak/
+    Showstreak.json
+    main.lua
+  ShowstreakExample/
+    ShowstreakExample.json
+    main.lua
+```
 
-| ID suffix | English behavior | Поведение |
-| --- | --- | --- |
-| `b_ssex_rehearsal` (full Back key) | Rehearsal Deck: native +$2 | Репетиционная колода: +$2 |
-| `spare_hand` | Prop: Use for +1 next-run hand | Предмет: +1 рука после использования |
-| `stage_budget` | Voucher: +$2 starts until Intermission | Ваучер: +$2 на стартах до Антракта |
-| `short_set` | Contract: -1 hand, +2 stars on win | Контракт: -1 рука, +2 звезды за победу |
-| `rehearsal_ticket` | Trick: next run uses supported deck | Трюк: смена следующей колоды |
-| `backstage_case` | Pack: three props/tricks, choose one | Пак: три предложения, один выбор |
-| `sixth_spotlight` | Voucher: reveal Casting position 6 | Ваучер: открыть шестую карту Кастинга |
-| `lucky_tip` | Handler: value × seeded 1–3 dollars | Обработчик: величина × случайные $1–$3 |
-| `tip_envelope` | Prop: +$2–$6 at next start | Предмет: от +$2 до +$6 на старте |
-| `tip_tax` | Condition: negative Lucky Tip tiers | Условие: отрицательные уровни чаевых |
-| `cash_only` | Source: deny `j_credit_card` | Источник: запрет Credit Card |
-| `pocket` | Start category: one of five tickets | Стартовая категория: один из пяти билетов |
-| `spare_hand_bought` | Purchase reaction, playful/bright | Реплика покупки, playful/bright |
+## What to look for
 
-Enable Opening Ticket in Custom rules before starting the series. Its frozen
-keys are `copper`, `silver`, `gold`, `velvet`, `encore`, worth +$1 through +$5.
-The host offers all five in a seeded order, and the player selects one or None.
-This deliberately simple catalog demonstrates the API, not balanced alternatives.
+| Feature | Expected behavior |
+| --- | --- |
+| Rehearsal Deck | Starts with an extra $2. At default settings that means $6. |
+| Spare Hand | Buying it puts it in inventory. Using it gives one extra hand each round of the next run. |
+| Hands Off | Avoid manual discards against The Hook and win the entire run for four Stars. |
+| Entrance Ticket | Prepare a Joker slot, $2 and one Blueprint together. |
+| Authored Case | Choose two of three offers from a declared pool. |
+| Lucky Tip | The seeded preview matches the starting cash. A saved run keeps its award on resume. |
 
-Включите «Стартовый билет» в собственных правилах до старта серии. Сохранённые
-ключи: `copper`, `silver`, `gold`, `velvet`, `encore`, бонусы от +$1 до +$5.
-Хост предлагает все пять в порядке по сиду, игрок выбирает один или «Нет».
-Простой каталог показывает работу API, а не баланс равнозначных альтернатив.
+The [SDK checks](../../TOOLKIT.md#checks) run the combined example in both load orders and compare the results with console logs on and off. Check the actual game separately.
 
-For Lucky Tip, the preview and apply callbacks use identical RNG calls. Once a
-native run is saved, resume keeps its dollars rather than repeating the grant.
-All vouchers and conditions follow normal Intermission reset. The sample ban
-is additive: removing Banner's own Credit Card ban does not remove this source.
+Keep the example installed for any test series that depends on it. The current Opening Ticket contract uses version 2. A saved series requiring version 1 needs the original provider. Keep your own work in a separate mod with its own ID and follow the [license](../../../LICENSE).
 
-В Lucky Tip предпросмотр и применение вызывают одинаковый RNG. Продолжение
-забега сохраняет его доллары без повторной выдачи. Ваучеры и условия сбрасываются
-обычным Антрактом. Бан складывается с другими: отмена запрета в Banner не отменяет
-этот источник.
+## По-русски
 
-For learning/local testing under [the existing terms](../../../LICENSE).
-Для обучения и локальных проверок по [существующим условиям](../../../LICENSE).
+Пример добавляет Репетиционную колоду, Стартовый билет и предметы для магазина. В серии также действует запрет на «Кредитную карту». Используйте отдельную тестовую установку с Showstreak.
+
+1. Скопируйте готовую папку `ShowstreakExample` из [Toolkit](../../TOOLKIT.md#по-русски) в `Mods` рядом с `Showstreak`. Если берёте [манифест](ShowstreakExample.json.example) и [код](main.lua.example) с этой страницы, удалите суффикс `.example` у обоих файлов. Нужна только одна копия дополнения.
+2. Перезапустите игру и начните новую серию. Найдите предметы в каталоге. Состав первого магазина зависит от сида.
+3. Включите «Стартовый билет» в собственных правилах. Выберите один из пяти билетов, начните забег, сохранитесь и продолжите. Бонус должен начислиться один раз.
+4. У Репетиционной колоды должно быть на $2 больше стартовых денег. «Запасная рука» попадает в инвентарь при покупке и даёт дополнительную руку в каждом раунде следующего забега после применения.
+
+Версия самого примера 1.3.3. В манифесте указана минимальная зависимость Showstreak 1.4.0. Проверки проведены с Showstreak 1.6.1. Для старой серии со «Стартовым билетом» версии 1 потребуется исходная версия дополнения. Оставьте пример установленным, пока используете тестовую серию.
+
+[Проверка дополнения](../../TOOLKIT.md#checks) · [Условия использования](../../../LICENSE)

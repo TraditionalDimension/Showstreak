@@ -1,163 +1,62 @@
-# Showstreak Toolkit 1.3.0 and Lore Workshop
+# Showstreak Toolkit 1.6.1
 
-[Download Toolkit 1.3.0](https://github.com/TraditionalDimension/Showstreak/releases/download/1.3.0/Showstreak-Toolkit-1.3.0.zip) · [Release 1.3.0](https://github.com/TraditionalDimension/Showstreak/releases/tag/1.3.0) · [По-русски](#по-русски)
+[Download Toolkit 1.6.1](https://github.com/TraditionalDimension/Showstreak/releases/download/1.6.1/Showstreak-Toolkit-1.6.1.zip) · [Latest release](https://github.com/TraditionalDimension/Showstreak/releases/latest) · [Documentation](README.md) · [По-русски](#по-русски)
 
-Toolkit contains author documentation, an integration example, and the standalone
-Lore Workshop comic editor with source and a portable `.love` build. It is
-optional for players. Install the separate [player download](https://github.com/TraditionalDimension/Showstreak/releases/latest/download/Showstreak-BMM.zip)
-to play Showstreak; do not copy the entire Toolkit into `Mods`.
+Want to give a player an extra hand, write a line for the Showman or change a Bet illustration? Extract the Toolkit **outside** `Mods` and pick the tool you need. To play, follow the [player guide](PLAYER_GUIDE_EN.md).
 
-**Normal player Lore remains In development in 1.3.0.** Creating or exporting
-a story does not unlock a released in-game story catalog. Development reading
-requires the explicit flag described below.
+## First integration
 
-## Choose your starting point
+1. Install Showstreak in a separate test setup. Copy just `MinimalExamples/ShowstreakPropRecipe` into its `Mods` folder alongside `Showstreak`.
+2. Restart Balatro, start a fresh series and look for **Spare Hand** in the catalog. Once it appears in the shop, buy it and use it. Check for an extra hand each round of your next run.
+3. Open the example’s `main.lua` and compare its registration with the [English guide](MODDING_GUIDE_EN.md). Use [ShowstreakExample](examples/integration/README.md) when you want to see several features working together.
 
-| Goal | Start here |
+Showstreak 1.6.1 uses **API contract 1, revision 1.3.1**. Profile schema 8 and story schema 2 have separate version numbers. See the [API reference](API.md), [1.6.1 compatibility notes](API_160.md) and [collection policy](SHOWLECTION_API.md).
+
+## Examples
+
+The Toolkit contains eleven small mods. Pick one folder from `MinimalExamples/` for a test. Each folder has its own manifest and entry point.
+
+| Start with | Folder name after `Showstreak` |
 | --- | --- |
-| Register items, conditions, decks or custom effects | [English modding guide](MODDING_GUIDE_EN.md) / [Russian guide](MODDING_GUIDE_RU.md) |
-| Look up fields and callback contracts | [API reference](API.md) and [1.3.0 additions](API_130.md) |
-| Test a complete baseline integration | [Inert repository example](examples/integration/README.md) |
-| Understand saves and compatibility | [1.3.0 release notes](RELEASE_130.md) |
-| Create a comic without Balatro | Lore Workshop instructions below |
+| Prop, Bet or condition | `PropRecipe`, `ContractRecipe`, `MaskRecipe` |
+| Stake by key or several resources at once | `StakeRecipe`, `BundleRecipe` |
+| Native effects or a custom effect with an older saved version | `NativeResources`, `VersionedEffect` |
+| Starting Joker, boss challenge or weighted pack | `PreparationRecipe`, `BossProgram`, `DeclaredPack` |
+| Deck adapter, ban or action policy | `AdaptersPolicies` |
 
-Showstreak is **1.3.0**; its public API is **contract 1, revision 1.1.0** with
-additive capabilities. Game saves use **schema 7**, and exported stories use
-**schema 2**. These are independent version numbers. The Toolkit PDFs retain the
-API 1.1.0 baseline; use the current Markdown and appendix for newer behavior.
+## Checks
 
-## Run Lore Workshop
+The `lsp/` folder contains LuaLS annotations and `current_api.json` with 34 provider methods and eleven definition schemas. Keep the metadata in your editor workspace. Check the capabilities your mod uses at initialization.
 
-1. Extract Toolkit outside `Mods`.
-2. Install [LÖVE 11.5](https://love2d.org/) separately. It is not bundled.
-3. Open `LoreEditor/dist/ShowstreakLoreEditor.love` with LÖVE. On Windows you can
-   use `LoreEditor/Start-LoreEditor.cmd`; its launcher checks PATH, standard
-   locations and `SHOWSTREAK_LOVE`, or accepts `-LovePath` through the PowerShell launcher.
-4. Choose **UI: RU / EN-US** for the interface and **Text: ru / en-us** for the
-   authored language. These controls are independent and preserve other translations.
+Run these commands **from the extracted Toolkit root**. Replace paths with your own. Use Python 3.8+ and a compatible LuaJIT or Lua 5.1 shared library of the same architecture. Run only trusted code.
 
-Balatro and Steamodded are not required to edit or preview a story. Python 3.8+
-is needed only for rebuilding from the included source with `python build.py`
-inside `LoreEditor`. The packaged editor shares schema, player, renderer, example
-and text-layout modules with the mod. Native acceptance is Windows-focused;
-the portable archive does not establish tested macOS/Linux support.
-
-## Create, preview and export
-
-Create a project, then acts, chapters and pages. Add panels and image/text/shape
-layers, or **Speech / Caption** objects. Panels are containers; layers can overlap,
-change order or move between containers. Multi-selection and compound objects
-help move related content together. Use the timeline for manual/automatic steps,
-sounds and fade, slide, wipe, scale or shake transitions. Preview uses the shared
-player; the story-language selector also selects which translation is checked.
-
-**Check** reports errors and warnings. A draft may be saved with errors, but export
-requires validation. The Balatro quality profile checks text fit and required
-resources; the preview does not silently shrink overflowing text in that profile.
-Optional missing artwork uses a placeholder and optional missing sound becomes
-silence. Required missing resources block export. Cropping bakes a separate PNG;
-it does not introduce a runtime crop field.
-
-Export creates `.sstory`, a ZIP containing a root `manifest.json` and relative
-resource paths, plus installation guidance and an optional index template.
-Exports remain schema 2 and can import/migrate schema-1 stories. Limits are
-4 MiB for the manifest and 128 MiB for the package. Arbitrary Lua, nested runtime
-panels, rotation, transform keyframes and a character library are not supported.
-
-## Save and recover a project
-
-- **Save / Ctrl+S** updates the manual `manifest.json` / `editor.json` pair.
-  `editor.json` preserves compound-object links and workspace metadata.
-- Autosave, focus loss, switching projects, export and closing write a separate
-  recovery draft. They do not replace the manual save. Recovery offers the
-  draft or manual version before further editing.
-- Document Undo/Redo holds up to 60 session commands; the active text field has
-  a separate history of up to 80 input states. **Versions** stores persistent
-  named checkpoints independently of those limits. Restoring one is undoable.
-- Copy the **whole project folder**, including resources, metadata and checkpoints,
-  to keep it editable on another computer. `.sstory` carries runtime data, not
-  editor history or compound links. Save a copy retains published IDs; give it a
-  new package ID before publishing it as a different story.
-
-**Open workshop folder** opens the actual project location. In a normal Windows
-LÖVE launch it is `%APPDATA%/LOVE/ShowstreakLoreEditor`. The editor does not spend
-Dark Stars or modify game profiles. Full controls are in `LoreEditor/README.md`
-and `LoreEditor/README_RU.md` inside the downloaded Toolkit.
-
-## Development reading in Showstreak
-
-Use an isolated test profile and explicitly set `Showstreak.lore_development = true`
-after Showstreak loads. Do not silently enable this flag in a player integration.
-Testing chapter purchases can spend that test profile's Dark Stars.
-
-Place a `.sstory` under an active mod's `showstreak/lore/`, or use the game's
-development story folder. A direct subfolder with a manifest and resources is
-also supported. An optional `index.json` provides the exhaustive package list:
-
-```json
-{"schema":1,"packages":["mymod.story.sstory","another-story-folder"]}
+```text
+python docs/examples/integration/verify_provider.py --provider MinimalExamples/ShowstreakPropRecipe --showstreak PATH_TO_SHOWSTREAK --lua-library PATH_TO_LUA_LIBRARY
+python docs/examples/integration/verify_integration.py --showstreak PATH_TO_SHOWSTREAK --lua-library PATH_TO_LUA_LIBRARY
+python docs/examples/integration/verify_toolkit.py --showstreak PATH_TO_SHOWSTREAK --lua-library PATH_TO_LUA_LIBRARY
 ```
 
-Paths are relative to `showstreak/lore/`. When an index exists, nearby unlisted
-drafts are not loaded automatically. Merge with an existing index instead of
-replacing its entries. Preserve package/chapter/page IDs when updating an existing
-story, replace its file and avoid parallel copies with the same ID. Required
-package IDs and ordering hints are configured in the editor; missing dependencies
-and conflicting duplicates produce loader diagnostics. The `showstreak` namespace
-and its dotted/underscore/hyphen prefixes are reserved.
+The first checks the provider you select. The second checks the combined sample and both tutorials. The third checks all examples, schemas and annotations. These scripts use simulated game objects. Test the actual shop, controller input, save and resume in Balatro before releasing.
+
+## Bets Atlas
+
+Open `BetsAtlas/index.html` locally and drop in `Bets.pdn`. The included 24-layer template supplies 15 illustrations. Keep `figures.js` beside `atlas.js` for the other 15. A 39-layer template uses your own layers 20–34, including any deliberately empty centers.
+
+Swap illustrations to keep each Bet’s difficulty and coordinates intact. Save both PNG sizes and the CSV map before closing the page. For your own items, use the [asset layout](ASSET_LAYOUT.md) and [item fields](API.md#4-items-fields).
+
+## Lore Workshop
+
+Open `LoreEditor/dist/ShowstreakLoreEditor.love` with [LÖVE 11.5](https://love2d.org/). Select **Example**, preview the story, then choose **Validate story** and **Export .sstory**. Keep your editable project for groups and undo history. The editor runs independently of Balatro. The in-game reader requires a development setup with `Showstreak.lore_development = true`.
 
 ## По-русски
 
-[Скачать Toolkit 1.3.0](https://github.com/TraditionalDimension/Showstreak/releases/download/1.3.0/Showstreak-Toolkit-1.3.0.zip)
-содержит документацию для авторов, пример интеграции и самостоятельный редактор
-комиксов. Для игры нужен отдельный [архив игрока](https://github.com/TraditionalDimension/Showstreak/releases/latest/download/Showstreak-BMM.zip).
-Не копируйте Toolkit целиком в `Mods`.
+[Скачать Toolkit 1.6.1](https://github.com/TraditionalDimension/Showstreak/releases/download/1.6.1/Showstreak-Toolkit-1.6.1.zip) · [Руководство моддера](MODDING_GUIDE_RU.md) · [Пример интеграции](examples/integration/README.md#по-русски) · [Руководство игрока](PLAYER_GUIDE_RU.md)
 
-**Лор игрока в 1.3.0 всё ещё в разработке.** Экспорт истории не открывает обычному
-игроку каталог. Версия мода 1.3.0, контракт API 1 / ревизия 1.1.0, схема игрового
-сохранения 7 и формат истории 2 обозначают разные вещи. PDF остаются базовыми
-руководствами API 1.1.0. Актуальные источники: [руководство](MODDING_GUIDE_RU.md),
-[справочник](API.md), [дополнения API](API_130.md), [совместимость 1.3.0](RELEASE_130.md)
-и [учебный пример](examples/integration/README.md).
+Распакуйте Toolkit **за пределами** `Mods`. Для первой проверки скопируйте папку `MinimalExamples/ShowstreakPropRecipe` в `Mods` отдельной тестовой установки рядом с `Showstreak`. Перезапустите игру, начните новую серию и найдите «Запасную руку» в каталоге. Когда предмет появится в магазине, купите его и примените. В следующем забеге проверьте, что дополнительная рука есть в каждом раунде.
 
-Для редактора распакуйте Toolkit отдельно, установите [LÖVE 11.5](https://love2d.org/)
-и откройте `LoreEditor/dist/ShowstreakLoreEditor.love`. В Windows также доступен
-`LoreEditor/Start-LoreEditor.cmd`. Balatro для создания и предпросмотра не нужна.
-Python 3.8+ требуется только для пересборки исходников. Интерфейс **RU / EN-US**
-и язык текста истории **ru / en-us** переключаются независимо.
+- **Дополнения.** В `MinimalExamples/` собраны 11 отдельных примеров. В папке `ShowstreakExample/` несколько механик работают вместе. В [справочнике](API.md) описан контракт API 1, ревизия 1.3.1. [Заметки к 1.6.1](API_160.md#что-изменилось-для-авторов-в-161) объясняют изменения для авторов.
+- **Проверки.** [Три команды выше](#checks) запускаются из корня распакованного Toolkit. Подставьте пути к установленному моду и совместимой библиотеке LuaJIT или Lua 5.1 той же разрядности, что и Python 3.8+. Запускайте только доверенный код. Магазин, управление и продолжение забега проверьте отдельно в игре.
+- **Атлас пари.** Откройте `BetsAtlas/index.html` и загрузите `Bets.pdn`. Для шаблона из 24 слоёв оставьте рядом файл `figures.js`. Если хотите заменить все рисунки, используйте шаблон из 39 слоёв по инструкции `BetsAtlas/README_RU.md`. Сохраните обе версии PNG и таблицу CSV.
+- **Редактор историй.** Откройте `LoreEditor/dist/ShowstreakLoreEditor.love` через LÖVE 11.5. Проекты можно создавать и проверять без игры. Храните исходный проект вместе с экспортом `.sstory`. Для чтения в игре нужен режим разработки лора. Подробнее в `LoreEditor/README_RU.md`.
 
-Создайте проект, акты, главы и страницы, добавьте панели и слои либо составные
-реплики. Панель — контейнер: её содержимое можно перекрывать, упорядочивать и
-переносить между контейнерами. Есть мультивыбор, ручные и автоматические шаги,
-звук, переходы и общий с игрой предпросмотр. **Проверить** показывает ошибки и
-замечания. Черновик сохраняется с ошибками; экспорт требует успешной проверки.
-Обязательный пропавший ресурс блокирует экспорт. Кадрирование создаёт PNG-копию.
-
-**Сохранить / Ctrl+S** обновляет ручную пару `manifest.json` и `editor.json`.
-Автосохранение, потеря фокуса, переход к другому проекту, экспорт и закрытие пишут
-отдельный черновик восстановления. История документа содержит до 60 команд сеанса,
-текстового поля — до 80 состояний. **Версии** хранит именованные контрольные точки
-постоянно; их восстановление можно отменить. Для переноса копируйте **всю папку
-проекта**, включая ресурсы, `editor.json` и checkpoints. `.sstory` не переносит
-историю редактирования и связи составных объектов. Копия проекта сохраняет ID:
-для самостоятельной новой истории назначьте новый ID пакета.
-
-**Открыть папку мастерской** показывает фактический каталог. При обычном запуске
-Windows это `%APPDATA%/LOVE/ShowstreakLoreEditor`. Редактор не меняет профили игры
-и не тратит тёмные звёзды. Полные инструкции вложены в `LoreEditor/README_RU.md`.
-
-`.sstory` — ZIP с `manifest.json` и относительными путями ресурсов, формат 2.
-Истории формата 1 импортируются с миграцией. Ограничения: manifest до 4 MiB,
-архив до 128 MiB. Произвольный Lua, вложенные игровые панели, вращение, ключевые
-кадры transform и библиотека персонажей не поддерживаются. Нативные проверки
-проводились в Windows; отдельная приёмка macOS/Linux не заявляется.
-
-Для проверки чтения в игре включите `Showstreak.lore_development = true` после
-загрузки Showstreak в отдельном тестовом профиле. Покупка глав может тратить
-звёзды этого профиля. Архив размещается в `showstreak/lore/` активного мода.
-Необязательный `index.json` из примера выше задаёт полный список пакетов; объединяйте
-его с существующим списком. При обновлении сохраняйте ID пакета/глав/страниц и
-заменяйте файл, не оставляя дубликаты версий. Не включайте флаг разработки молча
-в дополнении для игроков.
-
-[Back to Showstreak](../README.md) · [Known limitations](KNOWN_ISSUES.md) · [License](../LICENSE)
+[License](../LICENSE) · [Credits](../CREDITS.md)
