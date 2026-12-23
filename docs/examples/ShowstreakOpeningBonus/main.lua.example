@@ -1,0 +1,37 @@
+-- Local example for Showstreak 1.6.2, API 1, revision 1.3.1. See the manifest for the minimum host version.
+local mod = assert(SMODS.current_mod)
+local P = 'showstreakopeningbonus_'
+
+---@param api ShowstreakProviderAPI
+mod.showstreak_init = function(api)
+    assert(api.version == 1, 'Unsupported Showstreak API')
+    local capabilities = api.get_api_info().capabilities
+    for _,name in ipairs({'items','opening_enhancements','item_use_rules','definition_validation'}) do
+        assert((capabilities[name] or 0) >= 1, 'Missing capability: ' .. name)
+    end
+    local function register(method, definition)
+        local id, code, detail = api[method](definition)
+        assert(id, method .. ': ' .. tostring(code) .. ': '
+            .. tostring(detail and detail.field) .. ': '
+            .. tostring(detail and detail.message))
+        return id
+    end
+    -- Showstreak picks the cards and saves the result once per run.
+    local voucher = {
+        id=P..'encore', kind='voucher', effect='opening_enhancement',
+        enhancement='m_bonus', value=5, price=4, art='v_seed_money',
+        loc_txt={['en-us']={name='Bonus Track',text={'At the start of each run,', 'turn up to #1# unenhanced', 'cards into Bonus Cards'}},ru={name='Бонусный трек',text={'В начале каждого забега','до #1# карт без улучшений','становятся бонусными'}}}}
+    local report = api.validate_definition('item', voucher, {mode='loaded_refs'})
+    assert(report.ok, report.errors[1] and report.errors[1].field)
+    register('register_item', voucher)
+    -- New copies share a budget. Recheck the resource before spending one.
+    register('register_item', {
+        id=P..'stretch', kind='prop', effect='hand_size', value=1, price=2,
+        art='j_juggler', max_uses=2, use_condition={resource='hand_size',op='lt',value=10},
+        loc_txt={['en-us']={name='Extra Reach',text={'+#1# hand size next run'}},ru={name='Длинные руки',text={'+#1# к размеру руки в следующем забеге'}}}})
+end
+-- This supported host path works for either integration load order.
+if Showstreak and Showstreak.api and Showstreak.api.ready then
+    local ok, code, detail = Showstreak.initialize_integration(mod.id)
+    assert(ok, tostring(code) .. ': ' .. tostring(detail and detail.message))
+end

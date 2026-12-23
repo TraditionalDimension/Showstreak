@@ -1,5 +1,64 @@
 # Changelog
 
+## 1.6.2
+
+### Continue a series
+
+- Showstreak checks the cards, Blinds and other content used by a saved run before loading it. If something is missing, the Showman pauses the series. Open Details to find the provider, saved key and location, then restore the mod and restart Balatro.
+- New checkpoints remember which mod supplied each referenced object. Older checkpoints still get a check against the available content. A missing cosmetic mod alone does not block a run.
+
+### Polychrome Stake
+
+- One of the four cards turns face up before the shuffle. Track it or try to avoid it. The shuffle follows game speed and supports reduced motion. The Joker gives one level. A 2, 3 or 4 gives that many levels, up to the remaining limit.
+- See how a stake change affects the next run and the Star bonus. Fixed Bet settlement on the first boss of Double Threat.
+
+### The shop
+
+Fresh catalogs include these changes. An existing series keeps its saved item definitions.
+
+- **Spare Ticket** · 2 Stars. Accept up to two more Bets for the next run, with four in total if the offers are compatible.
+- **New Poster** · 2 Stars. Rerolling the shop also restocks both pack slots, including sold ones.
+- **Travel Pass** · 3 Stars. Change decks for free in this shop.
+- **Discount Pass** · 2 Stars. Save one Star on each shop price, including item rerolls and deck changes. Prices stop at zero.
+
+- **Quiet Entrance** and **Private Audience** start the next run with Mime or Baron for 5 or 7 Stars. Each takes a normal Joker slot.
+- **Ticket Check** previews both packs on display. **Editing Scissors** returns a fixed-effect Prop to storage and cancels its effect.
+- **Gold Foil**, **Steel Foil**, **Feeling Lucky** and **Red Spotlight** enhance up to five different plain cards each at the start of each run. They cost 10, 12, 8 and 7 Stars.
+- **Doorman** costs 13 Stars. Each paid deck change knocks 1 Star off one random item, Voucher or pack that still costs Stars. Free changes leave the prices alone. Replacement offers start fresh.
+
+### Using another copy
+
+- Quiet Entrance brings one Mime per preparation. Private Audience can add one Baron separately. A blocked copy stays in storage, even after you load your save.
+- Each Lucky Glove rolls independently. A miss spends a copy. Run Info adds up successful rolls and shows the total cost of repeated trades.
+- Check the tooltip for per-preparation limits. A Little Leniency shares a two-step limit on Stake reductions.
+
+### Bets
+
+- **Unwrapped** now pays 5 Stars and **Last Cent** pays 7. **Double House** displays the X2 scoring target.
+- **Guest Pass** gives 1 Star per successful Bet. **Guest Book** gives 1 Star per confirmed failed Bet when you win. **Double Ticket** pays 2 Stars once for two or more successful conditional Bets.
+- **Room Service** costs 15 Stars. Win every Bet you took, at least two, to lower both the Stake and winning Ante by one for the next run.
+
+### Masks
+
+- Added 26 conditions for a total of 50. Each new series checks eligible combinations against the current deck and preparation.
+- Mask descriptions use words for fractions in all 15 languages. The list keeps its controls in place as conditions are added or removed.
+- **Jury Clerk** opens Masks in the shop. Pay 3 Stars to remove a temporary condition or 11–15 Stars for one that lasts until Intermission. Starting with the next preparation, two temporary conditions can appear if enabled.
+
+### Interface
+
+- Winning Ante has a purple Tarot backdrop with a shadow. Props, Tricks and Vouchers use distinct card families. The original Voucher headers retain their colors.
+- Deck changes use full card art without a miniature deck over the illustration. The 15 tiered illustrations keep their numbers in the item name and drop the small Roman numeral plaques.
+- Open Showstreak in Run Info to track accepted Bets, progress, failed objectives and potential Stars. The Effects tab lists active modifiers. Check accepted Bets in the shop before starting a run.
+- Shop spending resets on arrival at each shop. Hand types for a round reset at the start of the next round.
+- Catalog controls stay in place across empty searches, category changes and the last page.
+- The collection and shop position tooltips against the card you hovered. Saved items sit closer together, with more room for the next deck.
+- Timed items show how long they last across all 15 languages. Improved controller focus, button contrast and the spacing of record dates and short confirmation screens.
+
+### Modding
+
+- Providers can read ordered Bet progress through the preparation and run APIs. The Toolkit includes a working voucher that enhances plain cards at the start of a run and a Prop with two uses per preparation.
+- Use `max_uses` and `use_condition` separately or together. Action previews expose the remaining uses and the result of the condition check. [English guide](docs/API_162.md) · [По-русски](docs/API_162_RU.md)
+
 ## 1.6.1 — 2026-12-19
 
 ### Bets and rewards

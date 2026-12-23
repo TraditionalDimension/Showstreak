@@ -1,10 +1,10 @@
 # ShowstreakExample
 
-[Toolkit 1.6.1](../../TOOLKIT.md) · [English guide](../../MODDING_GUIDE_EN.md) · [Русское руководство](../../MODDING_GUIDE_RU.md) · [API](../../API.md) · [По-русски](#по-русски)
+[Toolkit](../../TOOLKIT.md) · [English guide](../../MODDING_GUIDE_EN.md) · [Русское руководство](../../MODDING_GUIDE_RU.md) · [API](../../API.md) · [По-русски](#по-русски)
 
 The combined example gives a new series a Rehearsal Deck, an optional Opening Ticket and a set of shop items. Try a run with the deck, then compare your starting cash with the resource declaration in `main.lua`.
 
-**Tested host** 1.6.1 · **API** 1, revision 1.3.1 · **Example** 1.3.3 · **Minimum dependency** Showstreak 1.4.0
+**Tested host** 1.6.2 · **API** 1, revision 1.3.1 · **Example** 1.3.3 · **Minimum dependency** Showstreak 1.4.0
 
 ## Install a local copy
 
@@ -49,6 +49,6 @@ Keep the example installed for any test series that depends on it. The current O
 3. Включите «Стартовый билет» в собственных правилах. Выберите один из пяти билетов, начните забег, сохранитесь и продолжите. Бонус должен начислиться один раз.
 4. У Репетиционной колоды должно быть на $2 больше стартовых денег. «Запасная рука» попадает в инвентарь при покупке и даёт дополнительную руку в каждом раунде следующего забега после применения.
 
-Версия самого примера 1.3.3. В манифесте указана минимальная зависимость Showstreak 1.4.0. Проверки проведены с Showstreak 1.6.1. Для старой серии со «Стартовым билетом» версии 1 потребуется исходная версия дополнения. Оставьте пример установленным, пока используете тестовую серию.
+Версия самого примера 1.3.3. В манифесте указана минимальная зависимость Showstreak 1.4.0. Проверки проведены с Showstreak 1.6.2. Для старой серии со «Стартовым билетом» версии 1 потребуется исходная версия дополнения. Оставьте пример установленным, пока используете тестовую серию.
 
 [Проверка дополнения](../../TOOLKIT.md#checks) · [Условия использования](../../../LICENSE)

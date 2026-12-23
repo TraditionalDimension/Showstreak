@@ -1,6 +1,6 @@
 # Pack pools, action policies and Bet difficulty
 
-[API 1 · revision 1.3.1](API.md) · [Compatibility with Showstreak 1.6.1](API_160.md)
+[API 1 · revision 1.3.1](API.md) · [Current features](API_162.md)
 
 Register definitions in the provider’s `showstreak_init` hook before `SMODS.booted`.
 Use dot calls, namespace IDs and pass finite plain data. Register atlases and

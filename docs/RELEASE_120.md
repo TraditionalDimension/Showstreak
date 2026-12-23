@@ -1,8 +1,8 @@
 # Author notes for Showstreak 1.2.0 / Авторам дополнений
 
-> **Archive · Toolkit 1.2.0.** For Showstreak 1.6.1 see the [current API](API.md), [Toolkit](TOOLKIT.md) and [release notes](../CHANGELOG.md).
+> **Archive · Toolkit 1.2.0.** For Showstreak see the [current API](API.md), [Toolkit](TOOLKIT.md) and [release notes](../CHANGELOG.md).
 >
-> **Архив 1.2.0.** Актуальные [руководство](MODDING_GUIDE_RU.md) и [инструменты для 1.6.1](TOOLKIT.md#по-русски).
+> **Архив 1.2.0.** Актуальные [руководство](MODDING_GUIDE_RU.md) и [инструменты](TOOLKIT.md#по-русски).
 
 ## English
 

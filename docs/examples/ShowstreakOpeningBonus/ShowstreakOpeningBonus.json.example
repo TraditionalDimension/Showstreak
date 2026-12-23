@@ -1,0 +1,16 @@
+{
+  "id": "ShowstreakOpeningBonus",
+  "name": "ShowstreakOpeningBonus - current standalone SDK example",
+  "author": [
+    "TraditionalDimension"
+  ],
+  "description": "Current Showstreak author workflow example.",
+  "prefix": "ssopen",
+  "main_file": "main.lua",
+  "version": "1.0.0",
+  "priority": 0,
+  "dependencies": [
+    "Showstreak (>=1.6.2)"
+  ],
+  "display_name": "Encore"
+}

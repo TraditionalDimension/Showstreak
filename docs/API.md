@@ -1,11 +1,12 @@
 # Showstreak API reference
 
-**Showstreak 1.6.1** · API contract **1** · revision **1.3.1** · [Toolkit](TOOLKIT.md) · [Sample mod](examples/integration/README.md)
+**Showstreak** · API contract **1** · revision **1.3.1** · [Toolkit](TOOLKIT.md) · [Sample mod](examples/integration/README.md)
 
-Start with the [English guide](MODDING_GUIDE_EN.md) or [руководство на русском](MODDING_GUIDE_RU.md). For an existing integration, check the [1.6.1 compatibility notes](API_160.md) and the [provider methods](#2-public-entry-points).
+Start with the [English guide](MODDING_GUIDE_EN.md) or [руководство на русском](MODDING_GUIDE_RU.md). For an existing integration, check the [current features](API_162.md) and the [provider methods](#2-public-entry-points).
 
 | Task | Reference |
 | --- | --- |
+| Check repeated uses and track accepted Bets | [Action previews and progress](API_162.md) · [Example provider](examples/ShowstreakOpeningBonus/README.md) |
 | Validate registrations and diagnose failures | [Metadata](#3-metadata-and-diagnostics) · [Error codes and console logs](API_131.md) |
 | Add items and control when they appear | [Item fields](#4-items-fields) · [Pack pools, policies and Bet tiers](PACKS_AND_POLICIES.md) |
 | Preview a purchase or read the next run | [Stake keys, resource bundles and actions](API_132.md) · [Preparation and run views](API_133.md#public-state-views-and-reasons) |
@@ -124,7 +125,7 @@ custom effects appear in the appropriate maps; categories are `economy`,
 `blinds`, `resources`. Query the maps instead of assuming all future revisions
 have exactly the same capabilities.
 
-| Capability | Value in Showstreak 1.6.1 |
+| Capability | Value in Showstreak |
 | --- | --- |
 | `items`, `decks`, `conditions`, `masks` | 1 |
 | `casting_reveal`, `ban_sources`, `object_ban_query` | 1 |
@@ -141,6 +142,9 @@ have exactly the same capabilities.
 | `showman_compact_text`, `showman_preview`, `showman_cycles` | 1 |
 | `collection_sticker_policy` | 1 |
 | `registration_schema`, `item_availability`, `set_stake` | 1 |
+| `opening_enhancements` | 1 |
+| `item_use_rules` | 1 |
+| `bet_progress` | 1 |
 | `set_stake_key`, `resource_bundles`, `item_action_preview`, `diagnostic_report` | 1 |
 
 The table lists the capabilities loaded by the SDK model. In game, additional
@@ -176,7 +180,7 @@ Do not mutate registries, copied metadata or saved catalogs to register content.
 | Field | Contract |
 | --- | --- |
 | `id`, `provider` | Namespaced ID; provider inferred/bound when omitted |
-| `kind`, `effect`, `value` | Required supported combination below; omit `value` only for `set_stake` with `stake_key` |
+| `kind`, `effect`, `value` | Choose a supported combination below. Omit `value` for `set_stake` with `stake_key`. For `preparation_recipe` and `boss_program`, an omitted `value` defaults to 1. |
 | `price` | Integer 0–999 Gold Stars; contracts require 0 |
 | `art` | Existing native or registered SMODS center key |
 | `atlas`, `pos` | Alternative known atlas, integer x/y 0–9999 |
@@ -184,10 +188,16 @@ Do not mutate registries, copied metadata or saved catalogs to register content.
 | `content_version` | Integer 1–999999, default 1; not a migration hook |
 | `weight` | Integer 1–100, default 1 |
 | `family`, `family_weight` | Namespaced group, integer 1–100, default 1 |
+| `enhancement` | Required for [opening_enhancement](API_162.md) vouchers. Use one native key from the schema and value 5. |
 | `requires` | Voucher only, previously registered parent voucher ID |
-| `reward` | Integer 0–999; required for contracts, optional for Ante tricks |
+| `reward` | Integer 0–999. Required for ordinary contracts and optional for Ante tricks. A boss program supplies its own reward. |
 | `max_once` | Optional boolean, Ante tricks only |
+| `max_uses` | Optional integer from 1 to 999 on a Prop or Trick. All copies share one counter per item ID and preparation. Omit `max_once` when using this field. A preparation recipe still permits only one activation. |
+| `use_condition` | Optional data-only resource comparison, evaluated before use. See [rules, receipts and examples](API_162.md#repeat-use). |
 | `deck` | Existing supported Back for `set_deck` only |
+| `recipe_id` | Registered [recipe](API_133.md#preparation-recipe-schema-1) for a Prop with `effect='preparation_recipe'`. All items referring to the same recipe share one use per preparation. |
+| `boss_program_id` | Registered [boss program](API_133.md#boss-program-schema-1) for a contract with `effect='boss_program'`. Use `price=0` and omit `reward` or match the program. |
+| `pool_id` | Registered [declared pack pool](API_133.md). Omit `pool`. The host defaults `pack_version` to 3 for these packs. |
 | `pool`, `choose` | Legacy packs: `props`/`tricks`, choose 1–`value`; [version 2 also supports vouchers/mixed](PACKS_AND_POLICIES.md#pack-pools-capability-2) |
 | `pack_version`, `pack_expandable`, `max_options` | Version 2 normalizes to expandable, maximum 6; see [pack contract](PACKS_AND_POLICIES.md#pack-pools-capability-2) |
 | `stake_key` | `set_stake` trick only; native `stake_*` key, exclusive with authored `value`; see [key assignment](API_132.md#immediate-selected-stake-assignment) |
@@ -247,6 +257,8 @@ them. Contracts are free to accept; their reward requires the relevant win.
 The host assigns `lifetime`, `activation`, `visual`; overriding those fields
 does not create a new lifetime contract.
 
+[Opening vouchers](API_162.md) use `effect='opening_enhancement'` and `value=5`. The host assigns eligible cards after deck setup and records the result once per run.
+
 Voucher extras: `reward`, `held_slots`, `free_reroll` use integers 1–999;
 `reveal_act` uses 1; `casting_reveal` uses an exact position 2–7. Position 1 is
 already visible. Casting reveal is eligible in Casting series and follows the
@@ -263,8 +275,8 @@ For legacy packs without `pack_version`, `value` is offered count 1–5. `choose
 pool contains eligible props and tricks; `tricks` contains only tricks. There is
 no arbitrary pool field or nested custom pack generator.
 
-Item-specific codes: `kind_effect`, `price`, `value`, `reward`, `requires`,
-`max_once`, `content_version`, `art`, `atlas`, `deck`, `deck_adapter`, `weight`,
+Item-specific codes include `kind_effect`, `price`, `value`, `reward`, `requires`, `enhancement`,
+`max_once`, `max_uses`, `use_condition`, `content_version`, `art`, `atlas`, `deck`, `deck_adapter`, `weight`,
 `family`, `family_weight`, `pack`.
 
 <!-- sdk-check: hook -->

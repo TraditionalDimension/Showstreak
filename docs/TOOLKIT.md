@@ -1,6 +1,6 @@
-# Showstreak Toolkit 1.6.1
+# Showstreak Toolkit
 
-[Download Toolkit 1.6.1](https://github.com/TraditionalDimension/Showstreak/releases/download/1.6.1/Showstreak-Toolkit-1.6.1.zip) · [Latest release](https://github.com/TraditionalDimension/Showstreak/releases/latest) · [Documentation](README.md) · [По-русски](#по-русски)
+[Download Toolkit](https://github.com/TraditionalDimension/Showstreak/releases/latest/download/Showstreak-Toolkit.zip) · [Latest release](https://github.com/TraditionalDimension/Showstreak/releases/latest) · [Documentation](README.md) · [По-русски](#по-русски)
 
 Want to give a player an extra hand, write a line for the Showman or change a Bet illustration? Extract the Toolkit **outside** `Mods` and pick the tool you need. To play, follow the [player guide](PLAYER_GUIDE_EN.md).
 
@@ -10,14 +10,15 @@ Want to give a player an extra hand, write a line for the Showman or change a Be
 2. Restart Balatro, start a fresh series and look for **Spare Hand** in the catalog. Once it appears in the shop, buy it and use it. Check for an extra hand each round of your next run.
 3. Open the example’s `main.lua` and compare its registration with the [English guide](MODDING_GUIDE_EN.md). Use [ShowstreakExample](examples/integration/README.md) when you want to see several features working together.
 
-Showstreak 1.6.1 uses **API contract 1, revision 1.3.1**. Profile schema 8 and story schema 2 have separate version numbers. See the [API reference](API.md), [1.6.1 compatibility notes](API_160.md) and [collection policy](SHOWLECTION_API.md).
+Showstreak uses **API contract 1, revision 1.3.1**. Profile schema 8 and story schema 2 have separate version numbers. See the [API reference](API.md), [current features](API_162.md) and [collection policy](SHOWLECTION_API.md).
 
 ## Examples
 
-The Toolkit contains eleven small mods. Pick one folder from `MinimalExamples/` for a test. Each folder has its own manifest and entry point.
+The Toolkit contains twelve small mods. Pick one folder from `MinimalExamples/` for a test. Each folder has its own manifest and entry point.
 
 | Start with | Folder name after `Showstreak` |
 | --- | --- |
+| [Repeat use, conditions and opening vouchers](examples/ShowstreakOpeningBonus/README.md) | `OpeningBonus` |
 | Prop, Bet or condition | `PropRecipe`, `ContractRecipe`, `MaskRecipe` |
 | Stake by key or several resources at once | `StakeRecipe`, `BundleRecipe` |
 | Native effects or a custom effect with an older saved version | `NativeResources`, `VersionedEffect` |
@@ -50,11 +51,11 @@ Open `LoreEditor/dist/ShowstreakLoreEditor.love` with [LÖVE 11.5](https://love2
 
 ## По-русски
 
-[Скачать Toolkit 1.6.1](https://github.com/TraditionalDimension/Showstreak/releases/download/1.6.1/Showstreak-Toolkit-1.6.1.zip) · [Руководство моддера](MODDING_GUIDE_RU.md) · [Пример интеграции](examples/integration/README.md#по-русски) · [Руководство игрока](PLAYER_GUIDE_RU.md)
+[Скачать Toolkit](https://github.com/TraditionalDimension/Showstreak/releases/latest/download/Showstreak-Toolkit.zip) · [Руководство моддера](MODDING_GUIDE_RU.md) · [Пример интеграции](examples/integration/README.md#по-русски) · [Руководство игрока](PLAYER_GUIDE_RU.md)
 
 Распакуйте Toolkit **за пределами** `Mods`. Для первой проверки скопируйте папку `MinimalExamples/ShowstreakPropRecipe` в `Mods` отдельной тестовой установки рядом с `Showstreak`. Перезапустите игру, начните новую серию и найдите «Запасную руку» в каталоге. Когда предмет появится в магазине, купите его и примените. В следующем забеге проверьте, что дополнительная рука есть в каждом раунде.
 
-- **Дополнения.** В `MinimalExamples/` собраны 11 отдельных примеров. В папке `ShowstreakExample/` несколько механик работают вместе. В [справочнике](API.md) описан контракт API 1, ревизия 1.3.1. [Заметки к 1.6.1](API_160.md#что-изменилось-для-авторов-в-161) объясняют изменения для авторов.
+- **Дополнения.** В `MinimalExamples/` собраны 12 отдельных примеров. В папке `ShowstreakExample/` несколько механик работают вместе. В [справочнике](API.md) описан контракт API 1, ревизия 1.3.1. [Примеры работы с лимитами и условиями](API_162_RU.md) объясняют изменения для авторов.
 - **Проверки.** [Три команды выше](#checks) запускаются из корня распакованного Toolkit. Подставьте пути к установленному моду и совместимой библиотеке LuaJIT или Lua 5.1 той же разрядности, что и Python 3.8+. Запускайте только доверенный код. Магазин, управление и продолжение забега проверьте отдельно в игре.
 - **Атлас пари.** Откройте `BetsAtlas/index.html` и загрузите `Bets.pdn`. Для шаблона из 24 слоёв оставьте рядом файл `figures.js`. Если хотите заменить все рисунки, используйте шаблон из 39 слоёв по инструкции `BetsAtlas/README_RU.md`. Сохраните обе версии PNG и таблицу CSV.
 - **Редактор историй.** Откройте `LoreEditor/dist/ShowstreakLoreEditor.love` через LÖVE 11.5. Проекты можно создавать и проверять без игры. Храните исходный проект вместе с экспортом `.sstory`. Для чтения в игре нужен режим разработки лора. Подробнее в `LoreEditor/README_RU.md`.

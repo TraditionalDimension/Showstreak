@@ -1,6 +1,6 @@
 # Showstreak credits
 
-[Showstreak 1.6.1](README.md) · [Artwork and sound layout](docs/ASSET_LAYOUT.md) · [Toolkit](docs/TOOLKIT.md) · [Русский](#по-русски)
+[Showstreak](README.md) · [Artwork and sound layout](docs/ASSET_LAYOUT.md) · [Toolkit](docs/TOOLKIT.md) · [Русский](#по-русски)
 
 ## Project
 
@@ -10,7 +10,7 @@ Thank you to [ARK-MAXIM](https://github.com/ARK-MAXIM) for reporting the interac
 
 ## Artwork and audio
 
-- **The Showman.** The portrait draws on Balatro imagery. The first design used an author-supplied reference and image generation, followed by hand edits and additional pixel work. TraditionalDimension redrew and arranged the first 32 frames. Version 1.6.1 uses 47 drawings and builds six more expressions in memory.
+- **The Showman.** The portrait draws on Balatro imagery. The first design used an author-supplied reference and image generation, followed by hand edits and additional pixel work. TraditionalDimension redrew and arranged the first 32 frames. Showstreak uses 47 drawings and builds six more expressions in memory.
 - **Cards and interface.** TraditionalDimension supplied the Stars, sign, lamps, icon and layered Paint.NET template for Bets Atlas. The item sheets include adaptations of Balatro artwork, including Joker figures. Other items reference cards in the installed game. Credit for Balatro and its original art and sounds belongs to its creators.
 - **Sound.** Showstreak’s `purchase.wav` and `ready.wav` are synthesized cues. The shop also uses Balatro sound effects. The Showman’s voice is prepared in memory using seven voice clips from the installed game. The ZIP contains no Balatro voice recordings.
 
@@ -32,7 +32,7 @@ See the [author’s terms](LICENSE) and the [limited Balatro Mod Manager permiss
 
 Спасибо [ARK-MAXIM](https://github.com/ARK-MAXIM) за сообщения о [боссе «Игла»](https://github.com/TraditionalDimension/Showstreak/issues/1), [показе награды](https://github.com/TraditionalDimension/Showstreak/issues/2) и [применении предметов внутри паков](https://github.com/TraditionalDimension/Showstreak/issues/3).
 
-Для первого портрета Шоумена использовали референс автора и генерацию изображений. Затем TraditionalDimension доработал портрет, перерисовал и разместил первые 32 кадра. В версии 1.6.1 игра использует 47 рисунков и собирает ещё шесть выражений лица в памяти. Автор также предоставил звёзды, вывеску, лампочки, значок и многослойный шаблон для пари.
+Для первого портрета Шоумена использовали референс автора и генерацию изображений. Затем TraditionalDimension доработал портрет, перерисовал и разместил первые 32 кадра. Игра использует 47 рисунков и собирает ещё шесть выражений лица в памяти. Автор также предоставил звёзды, вывеску, лампочки, значок и многослойный шаблон для пари.
 
 В атласах есть адаптированные рисунки из Balatro, включая фигуры Джокеров. Голос Шоумена обрабатывается в памяти из записей установленной игры. Авторство исходной графики и звуков Balatro принадлежит их создателям. Звуки `purchase.wav` и `ready.wav` синтезированы для Showstreak.
 

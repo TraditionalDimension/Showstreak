@@ -1,10 +1,12 @@
 # Building a Showstreak integration
 
-**Showstreak 1.6.1** · API 1, revision 1.3.1 · [Toolkit](TOOLKIT.md) · [Sample mod](examples/integration/README.md) · [API reference](API.md) · [Русский](MODDING_GUIDE_RU.md)
+**Showstreak** · API 1, revision 1.3.1 · [Toolkit](TOOLKIT.md) · [Sample mod](examples/integration/README.md) · [API reference](API.md) · [Русский](MODDING_GUIDE_RU.md)
 
-For your first test, try `ShowstreakPropRecipe` from the [eleven small examples](TOOLKIT.md#examples). Spare Hand adds a hand to each round of the next run. The combined `ShowstreakExample` also shows how to register a deck, a boss Bet and a weighted pack.
+For your first test, try `ShowstreakPropRecipe` from the [twelve small examples](TOOLKIT.md#examples). Spare Hand adds a hand to each round of the next run. The combined `ShowstreakExample` also shows how to register a deck, a boss Bet and a weighted pack.
 
-## Working with 1.6.1
+## Before registering content
+
+- [Extra Reach and Bonus Track](API_162.md) demonstrate `max_uses`, `use_condition` and opening enhancements. Use `bet_progress` to inspect accepted Bets.
 
 - The catalog has 150 built-in items, including 30 Bets. Use IDs to identify items and preserve the original offer index for purchases. Sorting by difficulty can change the position on screen.
 - Give an external Bet a `bet_tier` and either `art` or an `atlas` with `pos`. Use [Bets Atlas](TOOLKIT.md#bets-atlas) to swap built-in illustrations.
@@ -60,7 +62,7 @@ mod. Chapter 18 explains the distribution boundary.
 
 ## 2. Install the local example
 
-Install Showstreak 1.6.1 in a separate test setup. Copy the [ShowstreakExample](examples/integration/README.md) folder from the extracted [Toolkit](TOOLKIT.md) into `Mods` alongside Showstreak. If you download the two sample files individually from GitHub, remove the .example suffix from each filename.
+Install Showstreak in a separate test setup. Copy the [ShowstreakExample](examples/integration/README.md) folder from the extracted [Toolkit](TOOLKIT.md) into `Mods` alongside Showstreak. If you download the two sample files individually from GitHub, remove the .example suffix from each filename.
 
 ```text
 Mods/
@@ -109,7 +111,7 @@ without renaming those identifiers.
   "main_file": "main.lua",
   "version": "1.0.0",
   "priority": 0,
-  "dependencies": ["Showstreak (>=1.6.1)"]
+  "dependencies": ["Showstreak (>=1.6.2)"]
 }
 ```
 
@@ -548,7 +550,7 @@ unchanged after resume.
 
 ## 14. Give the Showman truthful, varied dialogue
 
-Showstreak 1.6.1 adds six expressions. Try `skull` after a defeat or `monocle` for a closer look. The other four are `eye_roll`, `dizzy`, `speechless` and `side_smirk`. The one-sided smile has its own [portrait frame](ASSET_LAYOUT.md#showman-atlas). The original `smirking` stays on frame 29. Check the `showman_reaction` schema before using these names on older hosts.
+Showstreak added six expressions in 1.6.1. Try `skull` after a defeat or `monocle` for a closer look. The other four are `eye_roll`, `dizzy`, `speechless` and `side_smirk`. The one-sided smile has its own [portrait frame](ASSET_LAYOUT.md#showman-atlas). The original `smirking` stays on frame 29. Check the `showman_reaction` schema before using these names on older hosts.
 
 A Showman reaction is data attached to a confirmed public event. The sample
 `showstreakexample_spare_hand_bought` matches `event='buy'`, the exact item ID

@@ -1,4 +1,4 @@
-# Showlection API · Showstreak 1.6.1
+# Showlection API · Showstreak
 
 [API reference](API.md) · [Collection metadata](API_140.md) · [Joker stickers](API_141.md#reachable-joker-stickers)
 

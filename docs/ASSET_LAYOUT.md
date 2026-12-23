@@ -1,10 +1,12 @@
-# Showstreak 1.6.1 · artwork and sound
+# Showstreak · artwork and sound
 
 [Item atlases](#item-atlases) · [Showman atlas](#showman-atlas) · [Voice](#voice-and-feedback-sounds) · [Toolkit](TOOLKIT.md) · [Credits](../CREDITS.md)
 
 Paths below start in the installed `Showstreak/` folder unless marked **Toolkit**. The [release page](https://github.com/TraditionalDimension/Showstreak/releases/latest) has both downloads.
 
 ## Item atlases
+
+Showstreak composes four additional sheets in memory for the 120 built-in items outside the Bets category. See `scripts/visuals/series_art.lua`. The 30 Bets retain their own artwork. Level numbers stay in item titles. No tier plaques or miniature decks are drawn on the cards. The source coordinates below still describe the files on disk. External definitions keep their own `art` or `atlas` and `pos`. A provider can reuse a native image without changing the original center.
 
 Five sheets cover **115 of the 150 built-in items**, including all 30 Bets. The remaining 35 items use their `art` keys to find cards in the installed game. Find the sheets under `assets/1x/items/` and `assets/2x/items/`.
 
