@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.2
+## 1.6.2 — 2026-12-23
 
 ### Continue a series
 
@@ -61,6 +61,7 @@ Fresh catalogs include these changes. An existing series keeps its saved item de
 
 - Providers can read ordered Bet progress through the preparation and run APIs. The Toolkit includes a working voucher that enhances plain cards at the start of a run and a Prop with two uses per preparation.
 - Use `max_uses` and `use_condition` separately or together. Action previews expose the remaining uses and the result of the condition check. [English guide](docs/API_162.md) · [По-русски](docs/API_162_RU.md)
+
 
 ## 1.6.1 — 2026-12-19
 
