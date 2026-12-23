@@ -81,7 +81,7 @@ A preparation lasts until you start the next run. Props and Consumables go into 
 | A Little Leniency | Reduce the Stake by one step, up to two steps per preparation. Ordinary Stakes stop at level 1. |
 | A deck change | Choose a different deck first. The new choice replaces the current deck. |
 
-**Using** an item and **triggering** its effect are separate. You can use **Front Row** once, then earn $2 on several Blinds. Reopening the shop, rerolling its offers and loading the save all preserve your use counts. An add-on may also require a resource to be above or below a specific value. Its tooltip shows the requirement.
+**Using** an item and **triggering** its effect are separate. You can use **Front Row** once, then earn $2 on several Blinds. Reopening the shop, rerolling its offers and loading the save all preserve your use counts. An add-on may also require a resource to be above or below a specific value. By default, its tooltip shows the requirement.
 
 Changed your mind? **Editing Scissors** can undo an eligible fixed-effect Prop and put it back in storage. A Lucky Glove roll is final.
 
@@ -119,7 +119,11 @@ Some Bets grant resources instead of Stars. The **On victory** total also includ
 
 ## Settings and help
 
-Use Balatro’s language selector for the 15 supported locales. In **Mods → Showstreak → Config**, adjust dialogue, voice, effects and motion separately. If help icons are missing, enable **Tooltips and ? icons**. Under **Rules**, use **Edit a Copy → Save Copy** to make a preset for future series. **Open Folder** shows where to put preset JSON files. Select **Refresh** after copying them.
+Choose from 15 languages in Balatro. In **Mods → Showstreak → Config**, adjust dialogue, voice, effects and motion separately. Under **Interface**, enable **Tooltips and ? icons** to restore missing help icons.
+
+The **Item use limits** switch under **Interface** is on by default. Turn it off to hide the extra lines about limits, separate rolls for each copy and resource requirements in the catalog and item tooltips. Item descriptions, gameplay and the API stay the same. You can toggle **Action previews** separately.
+
+Under **Rules**, use **Edit a Copy → Save Copy** to make a preset for future series. **Open Folder** shows where to put preset JSON files. Select **Refresh** after copying them.
 
 To uninstall, close Balatro and remove only `Mods\Showstreak`. Your profile files stay in place. If a series cannot resume, check its required mods before restoring a backup. For [bug reports](https://github.com/TraditionalDimension/Showstreak/issues), include versions, other mods, steps to reproduce and relevant error text from `Mods\lovely\log`.
 

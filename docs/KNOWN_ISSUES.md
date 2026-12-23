@@ -27,7 +27,7 @@ Close Balatro before copying `showstreak-a.jkr`, `showstreak-b.jkr` and `showstr
 
 ### Why is Use unavailable?
 
-Hover over the item in storage. The first number under **Uses per preparation** counts uses already spent. At **1 / 1**, save the spare for the next preparation. Rerolling the shop does not reset the counter. **Lucky Glove** can be used again while hand size can still increase. Each attempt spends one copy, even on a miss. If the game refuses the action, the copy stays in storage. [Check repeat uses and limits](PLAYER_GUIDE_EN.md#can-i-use-another-copy).
+Hover over the item in storage. If the counter is missing, check **Config → Interface → Item use limits**. Hiding the counter leaves the limit in effect. The first number under **Uses per preparation** counts uses already spent. At **1 / 1**, save the spare for the next preparation. Rerolling the shop does not reset the counter. **Lucky Glove** can be used again while hand size can still increase. Each attempt spends one copy, even on a miss. If the game refuses the action, the copy stays in storage. [Check repeat uses and limits](PLAYER_GUIDE_EN.md#can-i-use-another-copy).
 
 If a starting addition does not declare its starting Jokers, Showstreak may block **Blue Skittles** or **Red Brain**. Try a start without the addition. **Quiet Entrance** and **Private Audience** also require room for the Joker they grant.
 
@@ -78,7 +78,7 @@ Open a [GitHub issue](https://github.com/TraditionalDimension/Showstreak/issues)
 
 ### Магазин и забег
 
-- **Нельзя применить вторую копию.** В строке «Применения за подготовку» первое число показывает, сколько раз вы уже использовали карту. При 1 / 1 отложите копию до следующей подготовки. Переброс товаров не сбрасывает счётчик. У «Счастливой перчатки» каждая попытка расходует копию, даже при неудаче. Если размер руки уже максимальный, карта останется в запасе. [Как работают повторные применения](PLAYER_GUIDE_RU.md#можно-ли-применить-ещё-одну-копию).
+- **Нельзя применить вторую копию.** Если счётчик пропал, проверьте «Настройки» → «Интерфейс» → «Лимиты применения». Лимит действует и при скрытом счётчике. В строке «Применения за подготовку» первое число показывает, сколько раз вы уже использовали карту. При 1 / 1 отложите копию до следующей подготовки. Переброс товаров не сбрасывает счётчик. У «Счастливой перчатки» каждая попытка расходует копию, даже при неудаче. Если размер руки уже максимальный, карта останется в запасе. [Как работают повторные применения](PLAYER_GUIDE_RU.md#можно-ли-применить-ещё-одну-копию).
 - **Недоступен стартовый джокер.** Для Мима и Барона нужны свободные слоты. Если дополнение не сообщает состав стартовых джокеров, «Синий Скитлс» или «Красный Мозг» могут быть недоступны. Попробуйте старт без дополнения.
 - **«Швейцар» не снизил цену.** Нужна платная смена колоды кнопкой «Сменить». Сообщение под магазином укажет, какой товар подешевел. Бесплатная смена и «Обновить» не дают скидку. При замене товара его скидка пропадает.
 - **Недоступны «Маски».** Купите ваучер «Секретарь жюри», завершите обязательные выборы и закройте набор. Если не хватает звёзд на снятие маски, внизу показана недостающая сумма. Вторая временная маска может появиться со следующей подготовки, если такие усложнения включены.

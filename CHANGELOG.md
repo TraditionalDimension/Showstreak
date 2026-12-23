@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.2 — 2026-12-23
+## 1.6.2
 
 ### Continue a series
 
@@ -45,6 +45,9 @@ Fresh catalogs include these changes. An existing series keeps its saved item de
 - **Jury Clerk** opens Masks in the shop. Pay 3 Stars to remove a temporary condition or 11–15 Stars for one that lasts until Intermission. Starting with the next preparation, two temporary conditions can appear if enabled.
 
 ### Interface
+
+- Turn **Item use limits** on or off in **Config → Interface**. It starts on. Hiding the extra lines leaves the rules, action previews and API responses intact.
+- If Steamodded reports that the setting could not be saved, the switch returns to its previous value.
 
 - Winning Ante has a purple Tarot backdrop with a shadow. Props, Tricks and Vouchers use distinct card families. The original Voucher headers retain their colors.
 - Deck changes use full card art without a miniature deck over the illustration. The 15 tiered illustrations keep their numbers in the item name and drop the small Roman numeral plaques.
